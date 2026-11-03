@@ -2,20 +2,40 @@ import { notFound, redirect } from 'next/navigation';
 import { getIntegrationsPageData } from '../../lib/integration-data';
 import IntegrationsMain from '@/app/components/integrations/IntegrationsMain';
 import { getHasToken } from '../../lib/getAuth';
+import { COPY as ADD_TO_PRODUCT_COPY, fill } from '@/components/IntegrationsComp/addToProduct/copy';
+import { ogImages, twitterImages } from '@/app/lib/share-image';
 
 export const runtime = 'edge';
 
-export async function generateMetadata({ params }) {
+export async function generateMetadata({ params, searchParams }) {
     const resolvedParams = await params;
     const slug = resolvedParams?.slug || [];
-    
+
     try {
-        const data = await getIntegrationsPageData(slug);
-        
+        const data = await getIntegrationsPageData(slug, (await searchParams) || {});
+
         if (data.noData) {
             return {
                 title: '404 - Page not found',
                 description: 'The page you are looking for does not exist.',
+            };
+        }
+
+        // Single-app page ("Add {app} to Your Product"): its title, description and keywords come from
+        // the admin panel's copy for the app when there is some, else from the page's fixed copy.
+        if (data.actionLayerBlogs && data.appOneDetails?.name) {
+            const name = data.appOneDetails.name;
+            const admin = data.adminContent;
+            const title = admin?.pageTitle || fill(ADD_TO_PRODUCT_COPY.metaTitle, name);
+            const description = admin?.metaDescription || fill(ADD_TO_PRODUCT_COPY.metaDesc, name);
+            const url = `https://viasocket.com/integrations/${data.appOneDetails.appslugname}`;
+            return {
+                title,
+                description,
+                ...(admin?.keywords?.length ? { keywords: admin.keywords } : {}),
+                alternates: { canonical: url },
+                openGraph: { title, description, url, siteName: 'viaSocket', type: 'website', images: ogImages(`/integrations/${data.appOneDetails.appslugname}`) },
+                twitter: { card: 'summary_large_image', title, description, images: twitterImages(`/integrations/${data.appOneDetails.appslugname}`) },
             };
         }
 
@@ -40,13 +60,13 @@ export async function generateMetadata({ params }) {
             openGraph: {
                 title,
                 description,
-                images: metadata?.image ? [{ url: metadata.image }] : undefined,
+                images: ogImages(`/integrations/${slug.join('/')}`, metadata?.image),
             },
             twitter: {
                 card: 'summary_large_image',
                 title,
                 description,
-                images: metadata?.image ? [metadata.image] : undefined,
+                images: twitterImages(`/integrations/${slug.join('/')}`, metadata?.image),
             },
         };
     } catch (error) {

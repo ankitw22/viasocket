@@ -1,76 +1,31 @@
-import FAQSection from '@/components/faqSection/faqSection';
-import Footer from '@/components/footer/footer';
-import MetaHeadComp from '@/components/metaHeadComp/metaHeadComp';
-import NavbarServer from '../components/navbar/NavbarServer';
-import ConditionalNavbar from '@/components/ConditionalLayout/ConditionalNavbar';
-import ConditionalFooter from '@/components/ConditionalLayout/ConditionalFooter';
-import { getPricingPageData } from '../lib/pricing-data';
-import { getHasToken } from '../lib/getAuth';
-import PricingHeroSection from '@/components/pricing/PricingHeroSection';
-import PricingPlans from '@/components/pricing/PricingPlans';
-import PerkGrid from '@/components/pricing/PerkGrid';
-import ExperienceComparison from '@/components/pricing/ExperienceComparison';
-import FinalCTA from '@/components/pricing/FinalCTA';
-import SecuritySection from '@/app/components/SecuritySection';
-import ShowBadges from '@/app/components/home/ShowBadges';
-import ReviewIframeOptimized from '../components/home/ReviewIframeOptimized';
+import PricingPage from '@/components/IntegrationsComp/addToProduct/PricingPage';
+import { PRICING_COPY } from '@/components/IntegrationsComp/addToProduct/copy';
+import { ogImages, twitterImages } from '@/app/lib/share-image';
 
 export const runtime = 'edge';
 
-export async function generateMetadata() {
-    const { metaData } = await getPricingPageData();
+const URL = 'https://viasocket.com/pricing';
 
-    return {
-        title: metaData?.title || 'Pricing - viaSocket',
-        description: metaData?.description || 'Start free and pay as you go with viaSocket',
-        keywords: metaData?.keywords || '',
-        openGraph: {
-            title: metaData?.title || 'Pricing - viaSocket',
-            description: metaData?.description || 'Start free and pay as you go with viaSocket',
-            images: metaData?.image ? [{ url: metaData.image }] : undefined,
-        },
-        twitter: {
-            card: 'summary_large_image',
-            title: metaData?.title,
-            description: metaData?.description,
-            images: metaData?.image ? [metaData.image] : undefined,
-        },
-    };
-}
+export const metadata = {
+    title: PRICING_COPY.metaTitle,
+    description: PRICING_COPY.metaDesc,
+    alternates: { canonical: URL },
+    openGraph: {
+        images: ogImages('/pricing'),
+        title: PRICING_COPY.metaTitle,
+        description: PRICING_COPY.metaDesc,
+        url: URL,
+        siteName: 'viaSocket',
+        type: 'website',
+    },
+    twitter: {
+        card: 'summary_large_image',
+        images: twitterImages('/pricing'),
+        title: PRICING_COPY.metaTitle,
+        description: PRICING_COPY.metaDesc,
+    },
+};
 
-export default async function PricingPage() {
-    const { footerData, faqData, metaData, navbarData, reviewData, appCount } = await getPricingPageData();
-    const hasToken = await getHasToken();
-
-    return (
-        <>
-            <MetaHeadComp metaData={metaData} page={'/pricing'} />
-            <ConditionalNavbar>
-                <NavbarServer navbarData={navbarData} utm={'/pricing'} />
-            </ConditionalNavbar>
-
-            <PricingHeroSection appCount={appCount} hasToken={hasToken} />
-
-            <PricingPlans />
-
-            <PerkGrid />
-
-            <ExperienceComparison />
-
-            <ReviewIframeOptimized reviewData={reviewData} variant="pricing" />
-
-            <FinalCTA />
-            <div className="my-12">
-                {faqData && faqData.length > 0 && <FAQSection faqData={faqData} faqName={`/pricing`} />}
-            </div>
-
-            <ShowBadges />
-
-            <SecuritySection />
-
-            <ConditionalFooter>
-                <Footer footerData={footerData} />
-            </ConditionalFooter>
-        </>
-    );
+export default function Pricing() {
+    return <PricingPage />;
 }

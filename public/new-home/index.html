@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="/home-ab.js?v=1"></script>
+<title>Integration Layer for Your Product &amp; AI Agents | viaSocket</title>
+<link rel="canonical" href="https://viasocket.com/">
+<meta name="description" content="Connect 2,300+ apps to your product or AI agent with one prompt. Auth, events and actions handled. Free to start.">
+<meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="viaSocket">
+<meta property="og:title" content="Integration Layer for Your Product &amp; AI Agents">
+<meta property="og:description" content="Connect 2,300+ apps to your product or AI agent with one prompt. Auth, events and actions handled. Free to start.">
+<meta property="og:url" content="https://viasocket.com/">
+<meta property="og:image" content="https://files.msg91.com/342616/wnitwkyk">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@viasocket">
+<meta name="twitter:title" content="Integration Layer for Your Product &amp; AI Agents">
+<meta name="twitter:description" content="Connect 2,300+ apps to your product or AI agent with one prompt. Auth, events and actions handled. Free to start.">
+<meta name="twitter:image" content="https://files.msg91.com/342616/wnitwkyk">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Organization","@id":"https://viasocket.com/#organization","name":"viaSocket","url":"https://viasocket.com","logo":"https://viasocket.com/assets/brand/logo.svg","parentOrganization":{"@type":"Organization","name":"Walkover Web Solutions Pvt Ltd."},"sameAs":["https://www.linkedin.com/company/viasocket-walkover/","https://x.com/viasocket","https://www.youtube.com/@viasocket","https://www.instagram.com/viasocket/"],"contactPoint":{"@type":"ContactPoint","email":"support@viasocket.com","contactType":"customer support"}},{"@context":"https://schema.org","@type":"WebSite","@id":"https://viasocket.com/#website","name":"viaSocket","url":"https://viasocket.com","publisher":{"@id":"https://viasocket.com/#organization"}},{"@context":"https://schema.org","@type":"SoftwareApplication","name":"viaSocket","url":"https://viasocket.com","applicationCategory":"DeveloperApplication","operatingSystem":"Web","description":"An integration layer for SaaS products and AI agents: connect your users' apps, call actions, subscribe to events and give agents tools.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"Start free"},"publisher":{"@id":"https://viasocket.com/#organization"}},{"@context":"https://schema.org","@type":"WebPage","@id":"https://viasocket.com/#webpage","url":"https://viasocket.com/","name":"Integration Layer for Your Product & AI Agents","isPartOf":{"@id":"https://viasocket.com/#website"},"about":{"@id":"https://viasocket.com/#organization"},"dateModified":"2026-10-14","inLanguage":"en"},{"@context":"https://schema.org","@type":"FAQPage","@id":"https://viasocket.com/#faq","mainEntity":[{"@type":"Question","name":"What is an integration layer?","acceptedAnswer":{"@type":"Answer","text":"An integration layer is the part of your product that talks to other apps for you. Your code makes one kind of call, and the layer deals with each app’s API, sign-in and events. viaSocket is an integration layer for SaaS products and AI agents, with 2,300+ apps behind it."}},{"@type":"Question","name":"How is viaSocket different from a unified API or an embedded iPaaS?","acceptedAnswer":{"@type":"Answer","text":"A unified API maps one category of apps, like all CRMs, onto a shared data model. viaSocket keeps every app’s full set of actions and handles the mapping between their different APIs and data formats. That’s how it reaches 2,300+ apps, with one way to call them, connect users and get their events. Its prebuilt screens cover what an embedded iPaaS does."}},{"@type":"Question","name":"How do I add integrations to my app with viaSocket?","acceptedAnswer":{"@type":"Answer","text":"Copy the setup prompt and paste it into Cursor, Claude Code or Codex inside your project. Your coding agent downloads the viaSocket skill, asks for your org ID, project ID and secret (they go in .env only), then builds the connect flow and the actions your use case needs. It finishes with a real test call."}},{"@type":"Question","name":"Do I need OAuth apps, client IDs or a token database?","acceptedAnswer":{"@type":"Answer","text":"No. viaSocket stores each user’s grant and refreshes it, so you don’t register OAuth apps, hold client secrets or write refresh logic. Your database keeps only a connection id. Your signing secret stays on your server, and nothing secret reaches the browser (security details)."}},{"@type":"Question","name":"How do my users connect their own accounts?","acceptedAnswer":{"@type":"Answer","text":"They click Connect and the app’s own consent screen opens in a popup, Google’s or Slack’s for example. They approve it there, so your code never sees a password. You get back a connection id to store against that user, and you can list or revoke their connections later."}},{"@type":"Question","name":"Can my AI agent use these integrations as tools?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every action comes with an input schema, so your agent can call it as a tool and fill in the fields on each run. You decide which actions it can use, or let each user choose. If you want a chat assistant in your own UI, viaSocket has one built in."}},{"@type":"Question","name":"How do I react to events in my users’ apps?","acceptedAnswer":{"@type":"Answer","text":"Subscribe to the event, a new Stripe payment or a new Gmail message for example, and attach a short JavaScript handler. The handler runs in its own sandbox and can call your API, so you don’t need a public webhook endpoint. Polling and retries are handled for you."}},{"@type":"Question","name":"What if the app I need isn’t in the catalog?","acceptedAnswer":{"@type":"Answer","text":"Build it once as a custom connector in viaSocket’s Plug Builder. From then on it works like any other app: your users connect it, and your code and your agent call its actions the same way. You can also request an integration from the viaSocket team."}},{"@type":"Question","name":"Can I embed viaSocket’s integration screens in my product?","acceptedAnswer":{"@type":"Answer","text":"Yes. Mount the prebuilt screens with one component and show the whole catalog, a single app, one action’s form or a saved flow. Set the labels and theme so it looks like your product. An event tells your app what each user builds."}}]}]</script>
+<link rel="icon" href="/new-home/assets/favicon-black.png" type="image/png" sizes="40x40">
+<link rel="icon" href="/new-home/assets/favicon.svg?v=2" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/new-home/styles.css?v=170">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-THTCRSLN');</script>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-THTCRSLN" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="#hero" aria-label="viaSocket home"><picture><source srcset="/new-home/assets/logo-light.svg" media="(prefers-color-scheme: dark)"><img src="/new-home/assets/logo.svg" alt="viaSocket" width="92" height="27"></picture></a>
+    <nav class="top-nav" aria-label="Main">
+      <a href="/features">Features</a>
+      <a href="https://cal.id/team/viasocket/workflow-setup-discussion" target="_blank" rel="noopener">Book a demo</a>
+      <a href="/pricing">Pricing</a>
+      <a href="https://flow.viasocket.com/integrations">Log in</a>
+    </nav>
+    <a class="start" href="https://flow.viasocket.com/integrations">Start free <span aria-hidden="true">→</span></a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 1 · Hero: the line on the left; on the right, an app like yours with the connected app's own consent screen -->
+<section class="hero" id="hero" aria-labelledby="h1">
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div class="hero-tx">
+      <h1 id="h1"><span class="h1-l">Integration Layer</span> <span class="h1-l">for your</span> <span class="h1-l rot"><em data-rot>AI agent.</em></span></h1>
+      <p class="hero-sub">You build the app or agent. viaSocket handles the connections and actions.</p>
+      <div class="hero-cta">
+        <button class="btn" type="button" data-copy><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="1"/><path d="M5 15H3V3h12v2"/></svg><span class="btn-t">Copy setup prompt</span></button>
+        <a class="hero-ex" href="https://viasocket.com/experts-are-live"><span class="hero-live" aria-hidden="true"></span>Talk to an expert <span aria-hidden="true">→</span></a>
+        <span class="hero-hint">Paste it into Cursor, Claude Code or Codex.</span>
+      </div>
+      <div class="hero-apps" aria-label="Connects to 2,300+ apps, the browser and 50+ AI models">
+        <span class="ha-g"><a class="ha-k" href="https://viasocket.com/integrations">2,300+ apps</a><span class="ha-i" aria-hidden="true"><img src="https://stuff.thingsofbrand.com/gmail.com/images/imge_idrA5FDGTH_1763454052978.svg" alt="" title="Gmail" width="16" height="16" loading="lazy"><img src="https://stuff.thingsofbrand.com/slack.com/images/img668216333e_slack.jpg" alt="" title="Slack" width="16" height="16" loading="lazy"><img src="https://stuff.thingsofbrand.com/hubspot.com/images/img61728fea98_hubspot.jpg" alt="" title="HubSpot" width="16" height="16" loading="lazy"><img src="https://stuff.thingsofbrand.com/shopify.com/images/img6fb21a1332_shopify.jpg" alt="" title="Shopify" width="16" height="16" loading="lazy"></span></span>
+        <i class="ha-sep" aria-hidden="true"></i>
+        <span class="ha-g"><span class="ha-k">Browser</span><span class="ha-i" aria-hidden="true"><svg class="ha-br" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M6.5 6.5h.01M9 6.5h.01"/></svg></span></span>
+        <i class="ha-sep" aria-hidden="true"></i>
+        <span class="ha-g"><span class="ha-k">50+ AI models</span><span class="ha-i" aria-hidden="true"><img src="https://upload.wikimedia.org/wikipedia/commons/e/ef/ChatGPT-Logo.svg" alt="" title="ChatGPT" width="16" height="16" loading="lazy" class="inv"><img src="https://upload.wikimedia.org/wikipedia/commons/b/b0/Claude_AI_symbol.svg" alt="" title="Claude" width="16" height="16" loading="lazy"><img src="https://upload.wikimedia.org/wikipedia/commons/1/1d/Google_Gemini_icon_2025.svg" alt="" title="Gemini" width="16" height="16" loading="lazy"><img src="https://ico.hugeicons.com/perplexity-ai-stroke-rounded@3x.webp?x=276356447" alt="" title="Perplexity" width="16" height="16" loading="lazy" class="inv"><img src="https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/grok-ai-icon.png" alt="" title="Grok" width="16" height="16" loading="lazy" class="inv"><img src="https://upload.wikimedia.org/wikipedia/commons/e/e6/Mistral_AI_logo_%282025%E2%80%93%29.svg" alt="" title="Mistral" width="16" height="16" loading="lazy"></span></span>
+      </div>
+    </div>
+
+    <div class="hx" id="hx">
+      <div class="hx-chips" role="group" aria-label="See it in another app"><button type="button" class="hx-c" aria-pressed="true">AI agent</button><button type="button" class="hx-c" aria-pressed="false">CRM</button><button type="button" class="hx-c" aria-pressed="false">Support desk</button><button type="button" class="hx-c" aria-pressed="false">Recruiting</button></div>
+      <div class="shot" id="hx-panel" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Example apps. Changes every few seconds; hover or focus to hold it.">
+        <p class="sr-only" id="hx-say">Your AI agent asks to connect Slack before it posts. Slack’s own consent screen opens on top.</p>
+        <div class="shot-in" aria-hidden="true">
+
+          <!-- your AI agent + Slack -->
+          <div class="scene on" data-scene="0">
+            <div class="win app pw">
+              <div class="wb"><span class="wb-dots"><i></i><i></i><i></i></span><span class="wb-app"><i>A</i>Your AI agent</span><span class="wb-url">app.youragent.ai/chat</span></div>
+              <div class="app-b">
+                <div class="a-nav"><span class="on">Chats</span><span>Tools</span><span>Memory</span><span>Settings</span></div>
+                <div class="a-main">
+                  <div class="a-hd"><span class="a-av sp"><svg viewBox="0 0 24 24"><path d="M12 3.5l1.9 4.8 4.8 1.9-4.8 1.9L12 16.9l-1.9-4.8-4.8-1.9 4.8-1.9z"/></svg></span><span class="a-who"><b>Launch notes</b><small>Chat · today</small></span><span class="a-badge">Agent</span></div>
+                  <div class="a-cols">
+                    <div class="a-stack"><span class="a-msg me">Post the launch notes to #marketing.</span><span class="a-msg">I need access to Slack to post them.</span><div class="a-card a-empty"><span class="a-ic"><img src="https://stuff.thingsofbrand.com/slack.com/images/img668216333e_slack.jpg" alt=""></span><b>Slack isn’t connected</b><small>Connect it once to let the agent post.</small><span class="a-btn">Connect Slack</span></div></div>
+                    <div class="a-card a-side"><span class="kv"><small>Tool</small><b>Gmail · on</b></span><span class="kv"><small>Tool</small><b>Notion · on</b></span><span class="kv"><small>Tool</small><b>Slack · off</b></span><span class="kv"><small>Model</small><b>Your choice</b></span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="pop-wrap">
+              <div class="win pop pw">
+                <div class="pa-bar"><img src="https://stuff.thingsofbrand.com/slack.com/images/img668216333e_slack.jpg" alt=""><span>Slack</span></div>
+                <div class="pa-b">
+                  <div class="pa-pair"><span class="pa-app">A</span><svg class="pa-x" viewBox="0 0 24 24"><path d="M4 9h14l-3-3M20 15H6l3 3"/></svg><span class="pa-prov"><img src="https://stuff.thingsofbrand.com/slack.com/images/img668216333e_slack.jpg" alt=""></span></div>
+                  <b class="pa-t">Your AI agent wants to access the Northwind workspace</b>
+                  <span class="pa-acct"><i>N</i><span>northwind.slack.com</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+                  <span class="pa-k">It will be able to:</span>
+                  <ul class="pa-sc"><li><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Send messages as Your AI agent</span><svg class="pa-i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></li><li><svg viewBox="0 0 24 24"><path d="M5 9h14M5 15h14M10 4L8 20M16 4l-2 16"/></svg><span>See channels it’s added to</span><svg class="pa-i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></li></ul>
+                  <p class="pa-note">Make sure you trust Your AI agent. You can remove access any time in Slack.</p>
+                  <div class="pa-btns"><span>Cancel</span><span class="on">Allow</span></div>
+                </div>
+              </div>
+              <span class="note">Slack’s own consent screen</span>
+            </div>
+          </div>
+
+          <!-- your CRM + Gmail -->
+          <div class="scene" data-scene="1">
+            <div class="win app pw">
+              <div class="wb"><span class="wb-dots"><i></i><i></i><i></i></span><span class="wb-app"><i>C</i>Your CRM</span><span class="wb-url">app.yourcrm.com/contacts/lia-chen</span></div>
+              <div class="app-b">
+                <div class="a-nav"><span class="on">Contacts</span><span>Deals</span><span>Inbox</span><span>Reports</span><span>Settings</span></div>
+                <div class="a-main">
+                  <div class="a-hd"><span class="a-av">LC</span><span class="a-who"><b>Lia Chen</b><small>Head of Operations · Northwind</small></span><span class="a-badge">Customer</span></div>
+                  <div class="a-tabs"><span>Overview</span><span class="on">Emails</span><span>Deals</span><span>Notes</span></div>
+                  <div class="a-cols">
+                    <div class="a-card a-empty"><span class="a-ic"><img src="https://stuff.thingsofbrand.com/gmail.com/images/imge_idrA5FDGTH_1763454052978.svg" alt=""></span><b>See Lia’s emails here</b><small>Connect Gmail to sync the conversation.</small><span class="a-btn">Connect Gmail</span></div>
+                    <div class="a-card a-side"><span class="kv"><small>Email</small><b>lia@northwind.com</b></span><span class="kv"><small>Stage</small><b>Demo done</b></span><span class="kv"><small>Owner</small><b>You</b></span><span class="kv"><small>Next step</small><b>Follow-up</b></span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="pop-wrap">
+              <div class="win pop pw">
+                <div class="pa-bar"><img src="https://stuff.thingsofbrand.com/gmail.com/images/imge_idrA5FDGTH_1763454052978.svg" alt=""><span>Sign in with Google</span></div>
+                <div class="pa-b">
+                  <div class="pa-pair"><span class="pa-app">C</span><svg class="pa-x" viewBox="0 0 24 24"><path d="M4 9h14l-3-3M20 15H6l3 3"/></svg><span class="pa-prov"><img src="https://stuff.thingsofbrand.com/gmail.com/images/imge_idrA5FDGTH_1763454052978.svg" alt=""></span></div>
+                  <b class="pa-t">Your CRM wants to access your Google Account</b>
+                  <span class="pa-acct"><i>D</i><span>dana@company.com</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+                  <span class="pa-k">This will let Your CRM:</span>
+                  <ul class="pa-sc"><li><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>Read, compose and send email</span><svg class="pa-i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></li><li><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg><span>Manage drafts</span><svg class="pa-i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></li></ul>
+                  <p class="pa-note">Make sure you trust Your CRM. You can remove access any time in your Google Account.</p>
+                  <div class="pa-btns"><span>Cancel</span><span class="on">Allow</span></div>
+                </div>
+              </div>
+              <span class="note">Gmail’s own consent screen</span>
+            </div>
+          </div>
+
+          <!-- your support desk + Shopify -->
+          <div class="scene" data-scene="2">
+            <div class="win app pw">
+              <div class="wb"><span class="wb-dots"><i></i><i></i><i></i></span><span class="wb-app"><i>S</i>Your support desk</span><span class="wb-url">help.yourdesk.com/tickets/1042</span></div>
+              <div class="app-b">
+                <div class="a-nav"><span>Inbox</span><span class="on">Tickets</span><span>Customers</span><span>Reports</span><span>Settings</span></div>
+                <div class="a-main">
+                  <div class="a-hd"><span class="a-av">MK</span><span class="a-who"><b>#1042 · Where’s my order?</b><small>Maya Kapoor · 10 min ago</small></span><span class="a-badge">Open</span></div>
+                  <div class="a-tabs"><span class="on">Conversation</span><span>Details</span><span>History</span></div>
+                  <div class="a-cols">
+                    <div class="a-stack"><span class="a-msg">Hi! My order #1042 hasn’t arrived yet. Any update?</span><div class="a-card a-empty"><span class="a-ic"><img src="https://stuff.thingsofbrand.com/shopify.com/images/img6fb21a1332_shopify.jpg" alt=""></span><b>See the order here</b><small>Connect Shopify to show order and shipping status.</small><span class="a-btn">Connect Shopify</span></div></div>
+                    <div class="a-card a-side"><span class="kv"><small>Customer</small><b>Maya Kapoor</b></span><span class="kv"><small>Email</small><b>maya@mail.com</b></span><span class="kv"><small>Channel</small><b>Email</b></span><span class="kv"><small>Priority</small><b>Normal</b></span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="pop-wrap">
+              <div class="win pop pw">
+                <div class="pa-bar"><img src="https://stuff.thingsofbrand.com/shopify.com/images/img6fb21a1332_shopify.jpg" alt=""><span>Shopify</span></div>
+                <div class="pa-b">
+                  <div class="pa-pair"><span class="pa-app">S</span><svg class="pa-x" viewBox="0 0 24 24"><path d="M4 9h14l-3-3M20 15H6l3 3"/></svg><span class="pa-prov"><img src="https://stuff.thingsofbrand.com/shopify.com/images/img6fb21a1332_shopify.jpg" alt=""></span></div>
+                  <b class="pa-t">Your support desk wants to access your store</b>
+                  <span class="pa-acct"><i>N</i><span>northwind.myshopify.com</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+                  <span class="pa-k">It will be able to:</span>
+                  <ul class="pa-sc"><li><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>View orders and shipping</span><svg class="pa-i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span>View customers</span><svg class="pa-i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></li></ul>
+                  <p class="pa-note">Make sure you trust Your support desk. You can remove it any time in your store settings.</p>
+                  <div class="pa-btns"><span>Cancel</span><span class="on">Install</span></div>
+                </div>
+              </div>
+              <span class="note">Shopify’s own consent screen</span>
+            </div>
+          </div>
+
+          <!-- your recruiting app + Google Calendar -->
+          <div class="scene" data-scene="3">
+            <div class="win app pw">
+              <div class="wb"><span class="wb-dots"><i></i><i></i><i></i></span><span class="wb-app"><i>R</i>Your recruiting app</span><span class="wb-url">jobs.yourhiring.com/candidates/riya</span></div>
+              <div class="app-b">
+                <div class="a-nav"><span>Jobs</span><span class="on">Candidates</span><span>Interviews</span><span>Team</span><span>Settings</span></div>
+                <div class="a-main">
+                  <div class="a-hd"><span class="a-av">RS</span><span class="a-who"><b>Riya Shah</b><small>Product designer · Applied 3 days ago</small></span><span class="a-badge">Interview</span></div>
+                  <div class="a-tabs"><span>Profile</span><span class="on">Interviews</span><span>Notes</span></div>
+                  <div class="a-cols">
+                    <div class="a-card a-empty"><span class="a-ic"><img src="https://stuff.thingsofbrand.com/google.com/images/img7_Google-Calendar.png" alt=""></span><b>Schedule the interview</b><small>Connect Google Calendar to see free times.</small><span class="a-btn">Connect Google Calendar</span></div>
+                    <div class="a-card a-side"><span class="kv"><small>Email</small><b>riya@mail.com</b></span><span class="kv"><small>Role</small><b>Product designer</b></span><span class="kv"><small>Stage</small><b>Interview</b></span><span class="kv"><small>Panel</small><b>2 people</b></span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="pop-wrap">
+              <div class="win pop pw">
+                <div class="pa-bar"><img src="https://stuff.thingsofbrand.com/google.com/images/img7_Google-Calendar.png" alt=""><span>Sign in with Google</span></div>
+                <div class="pa-b">
+                  <div class="pa-pair"><span class="pa-app">R</span><svg class="pa-x" viewBox="0 0 24 24"><path d="M4 9h14l-3-3M20 15H6l3 3"/></svg><span class="pa-prov"><img src="https://stuff.thingsofbrand.com/google.com/images/img7_Google-Calendar.png" alt=""></span></div>
+                  <b class="pa-t">Your recruiting app wants to access your Google Account</b>
+                  <span class="pa-acct"><i>D</i><span>dana@company.com</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+                  <span class="pa-k">This will let Your recruiting app:</span>
+                  <ul class="pa-sc"><li><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>See and edit calendar events</span><svg class="pa-i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>See when you’re free</span><svg class="pa-i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></li></ul>
+                  <p class="pa-note">Make sure you trust Your recruiting app. You can remove access any time in your Google Account.</p>
+                  <div class="pa-btns"><span>Cancel</span><span class="on">Allow</span></div>
+                </div>
+              </div>
+              <span class="note">Google Calendar’s own consent screen</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- product video: the thumbnail until the click, then the embed -->
+<section class="sec" id="in-action" aria-labelledby="h-act">
+  <div class="wrap">
+    <div class="sh">
+      <div class="sh-t"><h2 class="h2" id="h-act">See viaSocket in action.</h2></div>
+    </div>
+    <div class="pv">
+      <button type="button" class="pv-btn" id="pv" aria-label="Play video">
+        <img class="pv-img" src="https://img.youtube.com/vi/GRzkVjW839A/maxresdefault.jpg" alt="" width="1280" height="720">
+        <svg class="pv-go" viewBox="0 0 56 56" aria-hidden="true"><path d="M5 2.5 53 28 5 53.5Z"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · Use cases: equal cards, each a screen of the app -->
+<section class="sec" id="use-cases" aria-labelledby="h-uc">
+  <div class="wrap">
+    <div class="sh">
+      <div class="sh-t"><span class="eyebrow">Use cases</span><h2 class="h2" id="h-uc">What users are building.</h2></div>
+    </div>
+    <div class="ix">
+      <div class="ix-l">
+        <div class="tabs" role="group" aria-label="Filter examples" id="tabs"><button type="button" class="tab" data-k="all" aria-pressed="true">All<sup>08</sup></button><button type="button" class="tab" data-k="agents" aria-pressed="false">Agents<sup>04</sup></button><button type="button" class="tab" data-k="apps" aria-pressed="false">Apps<sup>03</sup></button><button type="button" class="tab" data-k="internal" aria-pressed="false">Internal tools<sup>01</sup></button></div>
+        <div class="ix-list" id="ix-list" role="list" aria-label="Examples"><div class="ix-it" role="listitem" data-k="agents"><button type="button" class="row on" data-g="3" data-n="1" aria-controls="pane" aria-current="true"><span class="st" role="img" aria-label="Example"></span><span class="nmw"><span class="nm-t"><span class="nm">AI support agent</span><span class="chip">AI agent</span></span><span class="ds">Finds the order, closes the ticket and emails the customer.</span></span><span class="ics" aria-hidden="true"><span class="ico" title="Shopify"><img src="https://stuff.thingsofbrand.com/shopify.com/images/img6fb21a1332_shopify.jpg" alt="" loading="lazy" width="16" height="16"></span><span class="ico" title="Freshdesk"><img src="https://stuff.thingsofbrand.com/freshdesk.com/images/imgf_freshdesk.png" alt="" loading="lazy" width="16" height="16"></span><span class="ico" title="Gmail"><img src="https://stuff.thingsofbrand.com/gmail.com/images/imge_idrA5FDGTH_1763454052978.svg" alt="" loading="lazy" width="16" height="16"></span></span></button></div><div class="ix-it" role="listitem" data-k="agents"><button type="button" class="row" data-g="1" data-n="2" aria-controls="pane" aria-current="false"><span class="st" role="img" aria-label="Example"></span><span class="nmw"><span class="nm-t"><span class="nm">Inbox assistant</span><span class="chip">AI agent</span></span><span class="ds">Sorts email, drafts replies and books meetings.</span></span><span class="ics" aria-hidden="true"><span class="ico" title="Gmail"><img src="https://stuff.thingsofbrand.com/gmail.com/images/imge_idrA5FDGTH_1763454052978.svg" alt="" loading="lazy" width="16" height="16"></span><span class="ico" title="Google Calendar"><img src="https://stuff.thingsofbrand.com/google.com/images/img7_Google-Calendar.png" alt="" loading="lazy" width="16" height="16"></span></span></button></div><div class="ix-it" role="listitem" data-k="agents"><button type="button" class="row" data-g="2" data-n="3" aria-controls="pane" aria-current="false"><span class="st" role="img" aria-label="Example"></span><span class="nmw"><span class="nm-t"><span class="nm">Demo follow-up agent</span><span class="chip">AI agent</span></span><span class="ds">Follows up after every demo and logs it in the CRM.</span></span><span class="ics" aria-hidden="true"><span class="ico" title="HubSpot"><img src="https://stuff.thingsofbrand.com/hubspot.com/images/img61728fea98_hubspot.jpg" alt="" loading="lazy" width="16" height="16"></span><span class="ico" title="Gmail"><img src="https://stuff.thingsofbrand.com/gmail.com/images/imge_idrA5FDGTH_1763454052978.svg" alt="" loading="lazy" width="16" height="16"></span></span></button></div><div class="ix-it" role="listitem" data-k="agents"><button type="button" class="row" data-g="6" data-n="4" aria-controls="pane" aria-current="false"><span class="st" role="img" aria-label="Example"></span><span class="nmw"><span class="nm-t"><span class="nm">Meeting notes agent</span><span class="chip">AI agent</span></span><span class="ds">Files notes and action items after every call.</span></span><span class="ics" aria-hidden="true"><span class="ico" title="Notion"><img src="https://stuff.thingsofbrand.com/notion.so/images/img667018e3f8_notion.jpg" alt="" loading="lazy" width="16" height="16"></span><span class="ico" title="Google Calendar"><img src="https://stuff.thingsofbrand.com/google.com/images/img7_Google-Calendar.png" alt="" loading="lazy" width="16" height="16"></span></span></button></div><div class="ix-it" role="listitem" data-k="apps"><button type="button" class="row" data-g="0" data-n="5" aria-controls="pane" aria-current="false"><span class="st live" role="img" aria-label="Live"></span><span class="nmw"><span class="nm-t"><span class="nm">Hotelator OS</span><span class="chip">Hotel management</span></span><span class="ds">Guests book, check in and ask for anything on WhatsApp.</span></span><span class="ics" aria-hidden="true"><span class="ico" title="WhatsApp"><img src="https://stuff.thingsofbrand.com/viasocket.com/images/imge_whatsapp.svg" alt="" loading="lazy" width="16" height="16"></span><span class="ico" title="Gmail"><img src="https://stuff.thingsofbrand.com/gmail.com/images/imge_idrA5FDGTH_1763454052978.svg" alt="" loading="lazy" width="16" height="16"></span><span class="ico" title="Slack"><img src="https://stuff.thingsofbrand.com/slack.com/images/img668216333e_slack.jpg" alt="" loading="lazy" width="16" height="16"></span></span></button></div><div class="ix-it" role="listitem" data-k="apps"><button type="button" class="row" data-g="4" data-n="6" aria-controls="pane" aria-current="false"><span class="st" role="img" aria-label="Example"></span><span class="nmw"><span class="nm-t"><span class="nm">Clinic booking app</span><span class="chip">Booking app</span></span><span class="ds">Patients book a slot and get reminders on WhatsApp.</span></span><span class="ics" aria-hidden="true"><span class="ico" title="Google Calendar"><img src="https://stuff.thingsofbrand.com/google.com/images/img7_Google-Calendar.png" alt="" loading="lazy" width="16" height="16"></span><span class="ico" title="WhatsApp"><img src="https://stuff.thingsofbrand.com/viasocket.com/images/imge_whatsapp.svg" alt="" loading="lazy" width="16" height="16"></span></span></button></div><div class="ix-it" role="listitem" data-k="apps"><button type="button" class="row" data-g="7" data-n="7" aria-controls="pane" aria-current="false"><span class="st" role="img" aria-label="Example"></span><span class="nmw"><span class="nm-t"><span class="nm">Integrations page for your SaaS</span><span class="chip">SaaS feature</span></span><span class="ds">Each customer connects their own apps, in your UI.</span></span><span class="ics" aria-hidden="true"><span class="ico" title="HubSpot"><img src="https://stuff.thingsofbrand.com/hubspot.com/images/img61728fea98_hubspot.jpg" alt="" loading="lazy" width="16" height="16"></span><span class="ico" title="Salesforce"><img src="https://stuff.thingsofbrand.com/salesforce.com/images/img1_salesforce.png" alt="" loading="lazy" width="16" height="16"></span><span class="ico" title="Slack"><img src="https://stuff.thingsofbrand.com/slack.com/images/img668216333e_slack.jpg" alt="" loading="lazy" width="16" height="16"></span></span></button></div><div class="ix-it" role="listitem" data-k="internal"><button type="button" class="row" data-g="5" data-n="8" aria-controls="pane" aria-current="false"><span class="st" role="img" aria-label="Example"></span><span class="nmw"><span class="nm-t"><span class="nm">Expense approvals</span><span class="chip">Internal tool</span></span><span class="ds">Approved spend becomes a purchase order in Xero.</span></span><span class="ics" aria-hidden="true"><span class="ico" title="Xero"><img src="https://stuff.thingsofbrand.com/xero.com/images/img6b682e64a8_xero.jpg" alt="" loading="lazy" width="16" height="16"></span><span class="ico" title="Slack"><img src="https://stuff.thingsofbrand.com/slack.com/images/img668216333e_slack.jpg" alt="" loading="lazy" width="16" height="16"></span></span></button></div></div>
+      </div>
+      <div class="ix-r" id="ix-r"><article class="pane" id="pane" aria-label="Preview of the selected example"></article></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · Sample prompts: what people type to their coding agent; each copy carries the setup prompt -->
+<section class="sec" id="prompts" aria-labelledby="h-pr">
+  <div class="wrap">
+    <div class="sh">
+      <div class="sh-t"><h2 class="h2" id="h-pr">Sample Prompts</h2></div>
+    </div>
+    <ul class="pr" id="pr-list" aria-label="Sample prompts"><li><button type="button" class="pr-c" data-pr="0" aria-label="Copy prompt: I’m building a support chatbot. It needs to look up Shopify orders and email customers through Gmail. Use viaSocket for those integrations."><span class="pr-ai" aria-hidden="true"></span><span class="pr-q">I’m building a support chatbot. It needs to look up Shopify orders and email customers through Gmail. Use viaSocket for those integrations.</span></button></li><li><button type="button" class="pr-c" data-pr="1" aria-label="Copy prompt: Our users want a morning summary of their Gmail inbox in Slack. Set this up with viaSocket and let them choose the channel."><span class="pr-ai" aria-hidden="true"></span><span class="pr-q">Our users want a morning summary of their Gmail inbox in Slack. Set this up with viaSocket and let them choose the channel.</span></button></li><li><button type="button" class="pr-c" data-pr="2" aria-label="Copy prompt: When a Stripe invoice is paid, mark it paid in our database and notify our Discord channel. Handle this through viaSocket."><span class="pr-ai" aria-hidden="true"></span><span class="pr-q">When a Stripe invoice is paid, mark it paid in our database and notify our Discord channel. Handle this through viaSocket.</span></button></li><li><button type="button" class="pr-c" data-pr="3" aria-label="Copy prompt: Customers keep asking for custom workflows. Build an Automations page where they can connect their apps and do things like send new HubSpot contacts to Google Sheets."><span class="pr-ai" aria-hidden="true"></span><span class="pr-q">Customers keep asking for custom workflows. Build an Automations page where they can connect their apps and do things like send new HubSpot contacts to Google Sheets.</span></button></li><li><button type="button" class="pr-c" data-pr="4" aria-label="Copy prompt: My agent already runs on Vercel AI SDK. Wire up viaSocket so it can update HubSpot contacts and send emails through Gmail."><span class="pr-ai" aria-hidden="true"></span><span class="pr-q">My agent already runs on Vercel AI SDK. Wire up viaSocket so it can update HubSpot contacts and send emails through Gmail.</span></button></li><li><button type="button" class="pr-c" data-pr="5" aria-label="Copy prompt: I don’t want to build OAuth flows for every integration. Use viaSocket to let each customer connect their own Slack and HubSpot accounts."><span class="pr-ai" aria-hidden="true"></span><span class="pr-q">I don’t want to build OAuth flows for every integration. Use viaSocket to let each customer connect their own Slack and HubSpot accounts.</span></button></li></ul>
+  </div>
+</section>
+
+<!-- 4 · Features: the jobs viaSocket handles -->
+<section class="sec" id="features" aria-labelledby="h-feat">
+  <div class="wrap">
+    <div class="sh"><div class="sh-t"><span class="eyebrow">What viaSocket handles</span><h2 class="h2" id="h-feat">The infrastructure behind your integrations.</h2></div></div>
+    <div class="vt" role="table" aria-label="Building it yourself compared with viaSocket">
+      <div class="vt-r vt-h" role="row"><span role="columnheader">The job</span><span role="columnheader">Building it yourself</span><span role="columnheader">With viaSocket</span></div>
+      <div class="vt-r" role="row"><b role="rowheader"><span class="vt-ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2.5 2.5M14 9l2 2"/></svg></span>Managed auth</b><span class="vt-no" role="cell">A separate OAuth app, consent flow and token refresh for every service.</span><span class="vt-yes" role="cell"><i aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>One OAuth popup on the app’s own consent screen. Tokens encrypted and refreshed.</span></span></div>
+      <div class="vt-r" role="row"><b role="rowheader"><span class="vt-ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h13M14 4l3 3-3 3M20 17H7M10 14l-3 3 3 3"/></svg></span>Managed mapping</b><span class="vt-no" role="cell">Every app shapes its data differently, so you write and maintain a mapping for each one.</span><span class="vt-yes" role="cell"><i aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Different APIs and data formats, handled.</span></span></div>
+      <div class="vt-r" role="row"><b role="rowheader"><span class="vt-ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8M16 5.2a3 3 0 0 1 0 5.6M17.5 14.4c1.7.6 2.8 2.2 3 4.6"/></svg></span>Multi-tenant</b><span class="vt-no" role="cell">Keeping each user’s connections and permissions apart, with nothing leaking between them.</span><span class="vt-yes" role="cell"><i aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Multiple users, each with their own connections.</span></span></div>
+      <div class="vt-r" role="row"><b role="rowheader"><span class="vt-ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16"/><path d="M3 9h18M9 9v11"/></svg></span>Customizable UI &amp; branding</b><span class="vt-no" role="cell">Connection screens built from scratch, or a third-party look inside your product.</span><span class="vt-yes" role="cell"><i aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Use the prebuilt connect flow or build your own, with your logo, colours and domain.</span></span></div>
+      <div class="vt-r" role="row"><b role="rowheader"><span class="vt-ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span>Monitoring</b><span class="vt-no" role="cell">When an action fails, you dig through logs to find out what happened.</span><span class="vt-yes" role="cell"><i aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Debug and manage every action.</span></span></div>
+      <div class="vt-r" role="row"><b role="rowheader"><span class="vt-ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 13.5h6L10 21l9-11h-6z"/></svg></span>Triggers &amp; webhooks</b><span class="vt-no" role="cell">Public endpoints to secure, signatures to verify, and polling for apps without webhooks.</span><span class="vt-yes" role="cell"><i aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Subscribe to webhooks and events. Polling and retries are handled.</span></span></div>
+      <div class="vt-r" role="row"><b role="rowheader"><span class="vt-ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></span>Server localization</b><span class="vt-no" role="cell">Servers and data handling in every region your customers are in.</span><span class="vt-yes" role="cell"><i aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Support customers across regions.</span></span></div>
+      <div class="vt-r" role="row"><b role="rowheader"><span class="vt-ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/></svg></span>Real-time latency</b><span class="vt-no" role="cell">Queues, workers and timeouts to keep every action fast.</span><span class="vt-yes" role="cell"><i aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Actions run in real time, when your app or agent needs them.</span></span></div>
+      <div class="vt-r" role="row"><b role="rowheader"><span class="vt-ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>Slack support</b><span class="vt-no" role="cell">When an app’s API breaks or changes, you debug it alone.</span><span class="vt-yes" role="cell"><i aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Direct help on Slack when you need it.</span></span></div>
+    </div>
+    <div class="vt-f">
+      <div class="vt-f-tx">
+        <h3>Start with one prompt.</h3>
+        <p>You build the app or agent. viaSocket handles the connections and actions.</p>
+        <p class="vt-f-trust">GDPR · CCPA · HTTPS behind Cloudflare · DDoS protection · Web firewall</p>
+      </div>
+      <div class="vt-f-go">
+        <button class="btn" type="button" data-copy><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="1"/><path d="M5 15H3V3h12v2"/></svg><span class="btn-t">Copy setup prompt</span></button>
+        <div class="vt-f-alt"><a class="btn ghost sm" href="https://cal.id/team/viasocket/workflow-setup-discussion" target="_blank" rel="noopener">Book a demo</a><a class="btn ghost sm" href="https://viasocket.com/support" data-chat>Chat with us</a></div>
+        <a class="ulink" href="https://viasocket.com/help/security-and-compliance">Security details <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · FAQ: what developers ask before adding viaSocket, answered from the SDK -->
+<section class="sec" id="faq" aria-labelledby="h-faq">
+  <div class="wrap">
+    <div class="sh"><div class="sh-t"><span class="eyebrow">FAQ</span><h2 class="h2" id="h-faq">Frequently asked questions</h2></div></div>
+    <div class="fq">
+      <details class="fq-i" open><summary><h3 class="fq-q">What is an integration layer?</h3><span class="fq-x" aria-hidden="true"></span></summary><p class="fq-a">An integration layer is the part of your product that talks to other apps for you. Your code makes one kind of call, and the layer deals with each app’s API, sign-in and events. viaSocket is an integration layer for SaaS products and AI agents, with <a href="https://viasocket.com/integrations">2,300+ apps</a> behind it.</p></details>
+      <details class="fq-i"><summary><h3 class="fq-q">How is viaSocket different from a unified API or an embedded iPaaS?</h3><span class="fq-x" aria-hidden="true"></span></summary><p class="fq-a">A unified API maps one category of apps, like all CRMs, onto a shared data model. viaSocket keeps every app’s full set of actions and handles the mapping between their different APIs and data formats. That’s how it reaches 2,300+ apps, with one way to call them, connect users and get their events. Its prebuilt screens cover what an embedded iPaaS does.</p></details>
+      <details class="fq-i"><summary><h3 class="fq-q">How do I add integrations to my app with viaSocket?</h3><span class="fq-x" aria-hidden="true"></span></summary><p class="fq-a">Copy the setup prompt and paste it into Cursor, Claude Code or Codex inside your project. Your coding agent downloads the viaSocket skill, asks for your org ID, project ID and secret (they go in .env only), then builds the connect flow and the actions your use case needs. It finishes with a real test call.</p></details>
+      <details class="fq-i"><summary><h3 class="fq-q">Do I need OAuth apps, client IDs or a token database?</h3><span class="fq-x" aria-hidden="true"></span></summary><p class="fq-a">No. viaSocket stores each user’s grant and refreshes it, so you don’t register OAuth apps, hold client secrets or write refresh logic. Your database keeps only a connection id. Your signing secret stays on your server, and nothing secret reaches the browser (<a href="https://viasocket.com/help/security-and-compliance">security details</a>).</p></details>
+      <details class="fq-i"><summary><h3 class="fq-q">How do my users connect their own accounts?</h3><span class="fq-x" aria-hidden="true"></span></summary><p class="fq-a">They click Connect and the app’s own consent screen opens in a popup, Google’s or Slack’s for example. They approve it there, so your code never sees a password. You get back a connection id to store against that user, and you can list or revoke their connections later.</p></details>
+      <details class="fq-i"><summary><h3 class="fq-q">Can my AI agent use these integrations as tools?</h3><span class="fq-x" aria-hidden="true"></span></summary><p class="fq-a">Yes. Every action comes with an input schema, so your agent can call it as a tool and fill in the fields on each run. You decide which actions it can use, or let each user choose. If you want a chat assistant in your own UI, viaSocket has one built in.</p></details>
+      <details class="fq-i"><summary><h3 class="fq-q">How do I react to events in my users’ apps?</h3><span class="fq-x" aria-hidden="true"></span></summary><p class="fq-a">Subscribe to the event, a new Stripe payment or a new Gmail message for example, and attach a short JavaScript handler. The handler runs in its own sandbox and can call your API, so you don’t need a public webhook endpoint. Polling and retries are handled for you.</p></details>
+      <details class="fq-i"><summary><h3 class="fq-q">What if the app I need isn’t in the catalog?</h3><span class="fq-x" aria-hidden="true"></span></summary><p class="fq-a">Build it once as a custom connector in viaSocket’s <a href="https://viasocket.com/help/plugin-builder">Plug Builder</a>. From then on it works like any other app: your users connect it, and your code and your agent call its actions the same way. You can also <a href="https://viasocket.com/integrations">request an integration</a> from the viaSocket team.</p></details>
+      <details class="fq-i"><summary><h3 class="fq-q">Can I embed viaSocket’s integration screens in my product?</h3><span class="fq-x" aria-hidden="true"></span></summary><p class="fq-a">Yes. Mount the prebuilt screens with one component and show the whole catalog, a single app, one action’s form or a saved flow. Set the labels and theme so it looks like your product. An event tells your app what each user builds.</p></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="ft" aria-label="viaSocket">
+  <div class="ft-in">
+    <div class="ft-top">
+      <div class="ft-brand">
+        <a class="logo" href="#hero" aria-label="viaSocket home"><picture><source srcset="/new-home/assets/logo-light.svg" media="(prefers-color-scheme: dark)"><img src="/new-home/assets/logo.svg" alt="viaSocket" width="168" height="49"></picture></a>
+        <p class="ft-tag">Integration Layer for your products &amp; agents.</p>
+        <p class="ft-sub">You build the app or agent. viaSocket handles the connections and actions.</p>
+        <button class="btn" type="button" data-copy><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="3"/><path d="M5 15a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2"/></svg><span class="btn-t">Copy setup prompt</span></button>
+      </div>
+      <nav class="ft-links" aria-label="Footer">
+        <div class="ft-col"><div class="vf-g"><p class="vf-gh">Product</p><ul><li><a href="https://viasocket.com/features">Features</a></li><li><a href="https://viasocket.com/use-cases">Use cases</a></li><li><a href="https://viasocket.com/integrations">Integrations</a></li><li><a href="https://viasocket.com/discovery">Discover top apps</a></li><li><a href="https://viasocket.com/help/security-and-compliance">Security</a></li></ul></div></div>
+        <div class="ft-col"><div class="vf-g"><p class="vf-gh">Build</p><ul><li><a href="https://cal.id/team/viasocket/bring-saas-app-on-viasocket">List your app</a></li><li><a href="https://viasocket.com/help/plugin-builder">Build your own plug</a></li><li><a href="https://viasocket.com/help/viasocket-embed/billing-partner">Billing partners</a></li></ul></div></div>
+        <div class="ft-col"><div class="vf-g"><p class="vf-gh">Partners</p><ul><li><a href="https://viasocket.com/help/partners">Become a partner</a></li><li><a href="https://viasocket.com/experts">Partner program</a></li><li><a href="https://viasocket.com/agency-partner">Agency partners</a></li></ul></div></div>
+        <div class="ft-col"><div class="vf-g"><p class="vf-gh">Support</p><ul><li><a href="https://cal.id/team/viasocket/workflow-setup-discussion">Book a demo</a></li><li><a href="https://viasocket.com/support">Contact support</a></li><li><a href="https://roadmap.viasocket.com/b/n0elp3vg/feature-ideas">Request a feature</a></li><li><a href="https://viasocket.com/integrations">Request an integration</a></li></ul></div></div>
+        <div class="ft-col"><div class="vf-g"><p class="vf-gh">Company</p><ul><li><a href="https://viasocket.com/help/about-us">About</a></li><li><a href="https://walkover.in/careers">We’re hiring</a></li><li><a href="https://walkover.in/about/culture-we-foster">Culture we foster</a></li><li><a href="https://roadmap.viasocket.com/roadmap">Roadmap</a></li><li><a href="https://viasocket.com/help/security-and-compliance/ai-transparency">AI transparency</a></li></ul></div></div>
+      </nav>
+    </div>
+    <div class="ft-bar">
+      <div class="vf-legal"><p>© 2026 viaSocket<i aria-hidden="true">·</i><a href="https://viasocket.com/privacy">Privacy</a><i aria-hidden="true">·</i><a href="https://viasocket.com/terms">Terms</a><i aria-hidden="true">·</i><a href="https://viasocket.com/data-retention-deletion">Data retention &amp; deletion</a></p><p>Walkover Web Solutions Pvt Ltd. All rights reserved.</p></div>
+      <div class="ft-trust"><div class="vf-badges"><a href="https://www.capterra.com/p/10020406/viaSocket/" target="_blank" rel="noopener noreferrer" aria-label="viaSocket on Capterra"><img src="/new-home/assets/badge-capterra.svg" alt="Capterra badge" width="44" height="34" loading="lazy"></a><a href="https://www.g2.com/products/viasocket/reviews" target="_blank" rel="noopener noreferrer" aria-label="viaSocket reviews on G2"><img src="/new-home/assets/badge-g2.svg" alt="G2 Users Love Us badge" width="50" height="60" loading="lazy"></a></div><div class="vf-social"><a href="https://www.instagram.com/viasocket/" target="_blank" rel="noopener noreferrer" aria-label="viaSocket on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a><a href="https://www.linkedin.com/company/viasocket-walkover/" target="_blank" rel="noopener noreferrer" aria-label="viaSocket on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a><a href="https://x.com/viasocket" target="_blank" rel="noopener noreferrer" aria-label="viaSocket on X (Twitter)"><svg class="fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a><a href="https://www.youtube.com/@viasocket" target="_blank" rel="noopener noreferrer" aria-label="viaSocket on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg></a><a href="https://discord.com/invite/wqsSsMAkkz" target="_blank" rel="noopener noreferrer" aria-label="viaSocket on Discord"><svg class="fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.028C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.042-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.009c.12.1.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg></a></div></div>
+    </div>
+  </div>
+  <div class="ft-mark" aria-hidden="true">viaSocket</div>
+</footer>
+
+
+<a class="chat-fab" href="https://viasocket.com/support" data-chat aria-label="Chat with viaSocket support"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Chat</span></a>
+
+<p class="sr-only" id="promptText">Install the viaSocket skill. Download this file exactly and save it as viasocket-integrations/SKILL.md wherever this project keeps skills or rules:
+https://beta-flow.viasocket.com/documentation/skill-install.md
+
+It is short on purpose: it fetches the full, current skill each time it is used. Do what it says.
+My viaSocket org_id is &lt;your org_id&gt; and project_id is &lt;your project_id&gt;: put them in .env as VIASOCKET_ORG_ID and VIASOCKET_PROJECT_ID.
+If VIASOCKET_EMBED_SECRET is not in .env, run the setup command from the skill's setup page; I will click Allow in the browser.
+If my backend is Node.js, make every viaSocket call through the viasocket-apps npm package; its types are its documentation. If it is not, follow https://beta-flow.viasocket.com/documentation/skill.md?format=http instead.
+Build it complete for my use case. Before any code, show me your plan and wait for my yes: which actions, who picks each one, and for every value who supplies it (my code, my user in a picker once after connecting or per run, or my product's AI per run). Test every call on a real connection before you build on it, then report each line of the skill's "Finished when" list.
+
+Ask me what I want to build first.
+When it works, show me what changed and what I can add next.</p>
+
+<script src="/new-home/assets/support.js?v=1" defer></script>
+<script src="/new-home/main.js?v=111"></script>
+</body>
+</html>

@@ -13,62 +13,35 @@ const nextConfig = {
     },
 
     async rewrites() {
-        return [
-            {
-                source: '/feedback-satisfied',
-                destination: '/feedback?variant=satisfied',
-            },
-            {
-                source: '/feedback-unsatisfied',
-                destination: '/feedback?variant=unsatisfied',
-            },
-        ];
+        return {
+            // The homepage is the static site in public/new-home. beforeFiles runs ahead of the
+            // app routes, so "/" is served from it and src/app/page.js (with its A/B variants) is not used.
+            beforeFiles: [
+                {
+                    source: '/',
+                    destination: '/new-home/index.html',
+                },
+                {
+                    // Version B is a static file. public/home-b/index.html is only
+                    // served at /home-b/index.html unless this rewrite exists.
+                    source: '/home-b',
+                    destination: '/home-b/index.html',
+                },
+            ],
+            afterFiles: [
+                {
+                    source: '/feedback-satisfied',
+                    destination: '/feedback?variant=satisfied',
+                },
+                {
+                    source: '/feedback-unsatisfied',
+                    destination: '/feedback?variant=unsatisfied',
+                },
+            ],
+        };
     },
 
-    async redirects() {
-        return [
-            {
-                source: '/department/:path*',
-                destination: '/departments/:path*',
-                permanent: true,
-            },
-            {
-                source: '/data-retention-deletion-policy',
-                destination: '/data-retention-deletion',
-                permanent: true,
-            },
-            {
-                source: '/about',
-                destination: '/help/about-us',
-                permanent: true,
-            },
-            {
-                source: '/variables',
-                destination: '/features/variables',
-                permanent: true,
-            },
-            {
-                source: '/login',
-                destination: 'https://flow.viasocket.com/',
-                permanent: false,
-            },
-            {
-                source: '/mcp/invgate-service-desk',
-                destination: '/mcp/invgateservicemanagement',
-                permanent: true,
-            },
-            {
-                source: '/mcp',
-                destination: 'https://mushrooms.viasocket.com/',
-                permanent: true,
-            },
-            {
-                source: '/embed',
-                destination: '/developers',
-                permanent: true,
-            },
-        ];
-    },
+    // Redirects are managed in the admin panel (Pages → Redirects) and applied by src/middleware.js.
 
     turbopack: {},
 

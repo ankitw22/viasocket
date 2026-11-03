@@ -3,6 +3,8 @@ import ErrorComp from '@/components/404/404Comp';
 import { getIntegrationsPageData } from '../lib/integration-data';
 import IntegrationsMain from '@/app/components/integrations/IntegrationsMain';
 import { getHasToken } from '../lib/getAuth';
+import { INDEX_COPY } from '@/components/IntegrationsComp/addToProduct/copy';
+import { ogImages, twitterImages } from '@/app/lib/share-image';
 
 export const runtime = 'edge';
 
@@ -18,21 +20,28 @@ export async function generateMetadata() {
         }
 
         const { metadata } = data;
-        
+        const title = INDEX_COPY.metaTitle;
+        const description = INDEX_COPY.metaDesc;
+        const url = 'https://viasocket.com/integrations';
+
         return {
-            title: metadata?.title || 'Integrations - viaSocket',
-            description: metadata?.description || 'Connect your favorite apps with viaSocket integrations',
+            title,
+            description,
             keywords: metadata?.keywords,
+            alternates: { canonical: url },
             openGraph: {
-                title: metadata?.title || 'Integrations - viaSocket',
-                description: metadata?.description || 'Connect your favorite apps with viaSocket integrations',
-                images: metadata?.image ? [{ url: metadata.image }] : undefined,
+                title,
+                description,
+                url,
+                siteName: 'viaSocket',
+                type: 'website',
+                images: ogImages('/integrations', metadata?.image),
             },
             twitter: {
                 card: 'summary_large_image',
-                title: metadata?.title || 'Integrations - viaSocket',
-                description: metadata?.description || 'Connect your favorite apps with viaSocket integrations',
-                images: metadata?.image ? [metadata.image] : undefined,
+                title,
+                description,
+                images: twitterImages('/integrations', metadata?.image),
             },
         };
     } catch (error) {
