@@ -410,37 +410,6 @@ export async function trackRedditEvent(eventName, { event_source_url, click_id }
     }
 }
 
-export async function getCategoryBlogs(query, pageUrl) {
-    const category =
-        query?.categoryData?.length > 0
-            ? query?.categoryData[0]?.name.toLowerCase() === 'all'
-                ? ''
-                : query?.categoryData[0]?.name
-            : '';
-    const searchQuery = category.replace(/-/g, ' ');
-    const fetchUrl = `https://viasocket.com/discovery/api/blog?search=${encodeURIComponent(searchQuery)}`;
-    try {
-        const response = await axiosWithCache.get(fetchUrl, {
-            headers: {
-                env: 'prod',
-            },
-            cache: {
-                ttl: 1000 * 60 * 20, //cache for 20 min
-                interpretHeader: false,
-            },
-        });
-        const blogs = response?.data?.data?.blogs;
-        return blogs || [];
-    } catch (error) {
-        sendErrorMessage({
-            error,
-            pageUrl,
-            source: fetchUrl,
-        });
-        return [];
-    }
-}
-
 /**
  * Every row the table holds for one visitor, oldest first.
  *
@@ -452,13 +421,21 @@ export async function getCategoryBlogs(query, pageUrl) {
  * cache-control: max-age=172800, so a repeated lookup would be served a
  * two-day-old row. The timestamp defeats the CDN copy as well.
  */
-export async function getAbTestVisitorRows(visitorId, pageUrl) {
+const ABTEST_ENVIRONMENTS = new Set(['production', 'test', 'local']);
+
+export async function getAbTestVisitorRows(visitorId, pageUrl, environment) {
     // The visitor id lives inside the JSON kept in `name`, so it is matched with
     // LIKE; ordering by autonumber makes "the oldest row" the same answer for
     // every concurrent request, which is what keeps them from disagreeing about
     // which row survives.
+    //
+    // environment is part of the filter. The visitor_id cookie is shared by
+    // test and production (domain .viasocket.com); without this, a test visit
+    // updates a production row. An unknown environment is a failed lookup, not
+    // a reason to insert a second row.
+    if (!ABTEST_ENVIRONMENTS.has(environment)) return null;
     const params = new URLSearchParams({
-        filter: `name LIKE '%${visitorId}%'`,
+        filter: `name LIKE '%${visitorId}%' AND environment = '${environment}'`,
         fields: ABTEST_ROW_FIELDS,
         sort: 'autonumber',
         limit: String(ABTEST_LOOKUP_LIMIT),
@@ -524,5 +501,50 @@ export async function updateAbTestVisit(rowid, fields, pageUrl) {
             source: url,
         });
         return null;
+    }
+}
+
+const ACTION_LAYER_FEED = 'https://viasocket.com/blog/feed.xml';
+const ACTION_LAYER_CATEGORY = 'Action Layer for AI Products';
+const decodeXml = (s = '') =>
+    s
+        .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .replace(/&quot;/g, '"')
+        .replace(/&#39;|&#x27;|&apos;/g, "'")
+        .replace(/&amp;/g, '&')
+        .trim();
+
+/**
+ * The latest posts in the blog's "Action Layer for AI Products" category, for the single-app
+ * integration page: title, link, date and the post's og:image. Read from the blog's RSS feed
+ * (which has no images), so each post page is fetched once for its og:image. Fails soft to [].
+ */
+export async function getActionLayerBlogs(pageUrl, limit = 3) {
+    const cache = { ttl: 1000 * 60 * 60, interpretHeader: false }; // 1 hour
+    try {
+        const { data: xml } = await axiosWithCache.get(ACTION_LAYER_FEED, { responseType: 'text', cache });
+        const items = [...String(xml).matchAll(/<item>([\s\S]*?)<\/item>/g)].map(([, item]) => {
+            const tag = (name) => decodeXml(item.match(new RegExp(`<${name}>([\\s\\S]*?)</${name}>`))?.[1]);
+            return { title: tag('title'), link: tag('link'), date: tag('pubDate'), category: tag('category') };
+        });
+        const posts = items.filter((p) => p.category === ACTION_LAYER_CATEGORY && p.link).slice(0, limit);
+
+        return await Promise.all(
+            posts.map(async (p) => {
+                let image = null;
+                try {
+                    const { data: html } = await axiosWithCache.get(p.link, { responseType: 'text', cache });
+                    image = String(html).match(/<meta[^>]+property="og:image"[^>]+content="([^"]+)"/)?.[1] || null;
+                } catch {
+                    // the card shows without an image
+                }
+                return { title: p.title, link: p.link, date: p.date, image: image && decodeXml(image) };
+            })
+        );
+    } catch (error) {
+        sendErrorMessage({ error, pageUrl, source: ACTION_LAYER_FEED });
+        return [];
     }
 }

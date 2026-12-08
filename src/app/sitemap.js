@@ -1,3 +1,5 @@
+import { getAllBlogs } from './lib/blogs';
+
 export const runtime = 'edge';
 
 const SITE_URL = 'https://viasocket.com';
@@ -6,14 +8,20 @@ const SITE_URL = 'https://viasocket.com';
 // Dynamic pages (integrations, departments, mcp, automations, find-apps,
 // features) are covered by the backend's own sitemap instead — see
 // build-utilities/generate-robots-txt.js and src/app/robots.txt/route.js.
-// /embed and bare /mcp are left out too — both 301 elsewhere (next.config.js
-// redirects), so they're not real destinations for crawlers to index.
+// Bare /embed and bare /mcp are left out. Middleware redirects them before a
+// page renders (live admin list: /embed → / with 301, /mcp → mushrooms with
+// 308; src/data/redirects.json still sends /embed to /developers with 308 if
+// the admin cannot be reached). They are not indexable destinations.
+// /setup-prompt is left out on purpose. It is noindex and linked only from
+// SDK emails (src/app/setup-prompt/page.js). Do not add it here, and do not
+// Disallow it in robots.txt: crawlers must fetch the page to see the noindex.
 const STATIC_ROUTES = [
     '/',
     '/agency-partner',
     '/agency-partner/success',
     '/automations',
     '/black-friday-sale',
+    '/blogs',
     '/data-deletion-policy',
     '/data-retention-deletion',
     '/departments',
@@ -21,7 +29,6 @@ const STATIC_ROUTES = [
     '/developers/apps',
     '/developers/auth',
     '/developers/docs',
-    '/developers/pricing',
     '/embed/actions-for-ai',
     '/embed/actions-via-webhook',
     '/embed/app-integration',
@@ -41,6 +48,7 @@ const STATIC_ROUTES = [
     '/migration/n8n',
     '/migration/relay',
     '/migration/zapier',
+    '/pass',
     '/pricing',
     '/privacy',
     '/signup',
@@ -52,10 +60,18 @@ const STATIC_ROUTES = [
 ];
 
 export default function sitemap() {
-    return STATIC_ROUTES.map((route) => ({
+    const pages = STATIC_ROUTES.map((route) => ({
         url: `${SITE_URL}${route}`,
         lastModified: new Date(),
         changeFrequency: 'daily',
         priority: 1.0,
     }));
+    // The /blogs posts are bundled with the site (src/data/blogs.json), so they're listed here too.
+    const posts = getAllBlogs().map((p) => ({
+        url: `${SITE_URL}/blogs/${p.slug}`,
+        lastModified: new Date(p.date),
+        changeFrequency: 'monthly',
+        priority: 0.7,
+    }));
+    return [...pages, ...posts];
 }
