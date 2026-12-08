@@ -1,6 +1,7 @@
 import s from './addToProduct.module.scss';
 import b from './blogs.module.scss';
-import { BLOGS_COPY as C } from './copy';
+import { BASE_PROMPT, BLOGS_COPY as C } from './copy';
+import { CopyPromptButton, CopyPromptProvider } from './CopyPrompt';
 import { BlogFrame, PostCard } from './BlogsPage';
 import { Chevron } from './icons';
 import ShareButtons from './ShareButtons';
@@ -11,7 +12,6 @@ import { BLOGS_URL, formatBlogDate } from '@/app/lib/blogs';
 // /blogs/{slug}: one post, then a few more to read.
 
 const DOCS_URL = 'https://viasocket.com/docs';
-const SETUP_PROMPT_URL = 'https://viasocket.com/';
 
 function PostJsonLd({ post }) {
     const url = `${BLOGS_URL}/${post.slug}`;
@@ -110,21 +110,23 @@ export default function BlogPostPage({ post, related }) {
                     {hasToc && <PostToc toc={post.toc} title={C.tocTitle} variant="inline" />}
                     {/* Rendered from the post's Markdown by build-utilities/generate-blogs.js; raw HTML in a post is escaped there. */}
                     <div className={b.prose} dangerouslySetInnerHTML={{ __html: post.html }} />
-                    <div className="mt-12 rounded-xl border border-black/10 p-6">
-                        <p className="font-semibold">Build with viaSocket</p>
-                        <ul className="mt-3 list-disc space-y-1 pl-5">
-                            <li>
-                                <a className={s.ulink} href={post.docs || DOCS_URL}>
-                                    Read the viaSocket docs
+                    <CopyPromptProvider prompt={BASE_PROMPT}>
+                        <section className={b.closing} aria-labelledby="closing-title">
+                            <div className={s['cta-copy']}>
+                                <span className={s.eyebrow}>Build with viaSocket</span>
+                                <h2 className={s.h2} id="closing-title">
+                                    Connect your product to 2,300+ apps
+                                </h2>
+                                <p className={s.lead}>Copy the setup prompt into your coding agent, or read the docs first.</p>
+                            </div>
+                            <div className={s['hero-cta']}>
+                                <CopyPromptButton />
+                                <a className={`${s.ulink} ${b['closing-link']}`} href={post.docs || DOCS_URL}>
+                                    Read the docs <span aria-hidden="true">→</span>
                                 </a>
-                            </li>
-                            <li>
-                                <a className={s.ulink} href={SETUP_PROMPT_URL}>
-                                    Copy the setup prompt from the homepage
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
+                            </div>
+                        </section>
+                    </CopyPromptProvider>
                     <div className={b['art-end']}>
                         <ShareButtons url={url} title={post.title} label={C.shareLabel} />
                         <a className={s.ulink} href="/blogs">

@@ -61,6 +61,10 @@
 .art-meta .author img { width: 28px; height: 28px; }
 .cover { margin-bottom: 48px; }
 .cover img { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: var(--s2); }
+/* The closing card after a post: the site's own copy-prompt button and the docs link */
+.closing { margin-top: 56px; padding: clamp(24px, 3vw, 36px); border: 1px solid var(--line); background: var(--s1); }
+// The docs link sits level with the copy button: .ulink aligns to the top by default
+.closing .closing-link { align-self: center; }
 // After the article: share again, and the way back
 .art-end { margin: 56px 0 var(--sec-pad); padding-top: 24px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; }
 
