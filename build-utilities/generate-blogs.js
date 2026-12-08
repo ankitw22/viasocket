@@ -15,6 +15,14 @@ const POSTS_DIR = path.resolve('_posts/blogs');
 const OUT_FILE = path.resolve('src/data/blogs.json');
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const AUTHORS_DIR = path.resolve('public/blogs/authors');
+// Plain-text outputs for AI tools: public/blogs/<slug>.md, the blog list in public/llms.txt and public/llms-full.txt.
+const BLOG_MD_DIR = path.resolve('public/blogs');
+const LLMS_FILE = path.resolve('public/llms.txt');
+const LLMS_FULL_FILE = path.resolve('public/llms-full.txt');
+const BLOGS_URL = 'https://viasocket.com/blogs';
+const LLMS_START = '<!-- blogs:start -->';
+const LLMS_END = '<!-- blogs:end -->';
+const LLMS_BLOCK = /<!-- blogs:start -->[\s\S]*?<!-- blogs:end -->/;
 
 // A writer's photo is found by name: "Abhijeet Singh" → public/blogs/authors/abhijeet-singh.jpg (or .png / .webp).
 function authorImage(name) {
@@ -100,6 +108,17 @@ function withSections(html) {
     return { html: out, toc, faqs };
 }
 
+// The plain-text copy served at /blogs/<slug>.md: "# Title", the description, the dates, the canonical URL, then the body.
+// A body that already opens with its own "# " heading keeps it instead of getting a second one.
+function plainMarkdown({ slug, title, description, date, updated, body }) {
+    const lines = body.split('\n');
+    const hasH1 = /^# /.test(lines[0]);
+    const head = hasH1 ? lines[0] : `# ${title}`;
+    const rest = (hasH1 ? lines.slice(1) : lines).join('\n').trim();
+    const dates = updated !== date ? `Published: ${date} · Updated: ${updated}` : `Published: ${date}`;
+    return [head, '', description, '', dates, `Canonical: ${BLOGS_URL}/${slug}`, '', rest, ''].join('\n');
+}
+
 function readPost(file, toHtml) {
     const slug = file.replace(/\.md$/, '');
     const { data, content } = matter(fs.readFileSync(path.join(POSTS_DIR, file), 'utf8'), {
@@ -109,14 +128,23 @@ function readPost(file, toHtml) {
     if (!SLUG.test(slug)) problems.push('the file name must be lowercase words joined by hyphens, like my-first-post.md');
     if (!data.title) problems.push('missing "title"');
     if (!data.date || Number.isNaN(Date.parse(data.date))) problems.push('missing or invalid "date" (use YYYY-MM-DD)');
+    if (data.updated && Number.isNaN(Date.parse(data.updated))) problems.push('"updated" must be a date (YYYY-MM-DD)');
     if (problems.length) throw new Error(`_posts/blogs/${file}: ${problems.join('; ')}`);
 
     const words = content.split(/\s+/).filter(Boolean).length;
+    const title = String(data.title);
+    const description = data.description ? String(data.description) : '';
+    const date = new Date(data.date).toISOString().slice(0, 10);
+    const updated = data.updated ? new Date(data.updated).toISOString().slice(0, 10) : date;
+    const body = content.trim();
     return {
         slug,
-        title: String(data.title),
-        description: data.description ? String(data.description) : '',
-        date: new Date(data.date).toISOString().slice(0, 10),
+        title,
+        description,
+        date,
+        updated,
+        docs: data.docs ? String(data.docs) : '',
+        md: plainMarkdown({ slug, title, description, date, updated, body }),
         author: data.author ? String(data.author) : '',
         authorImage: authorImage(data.author ? String(data.author) : ''),
         category: data.category ? String(data.category) : '',
@@ -140,8 +168,25 @@ async function generateBlogs() {
         .sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
 
     fs.mkdirSync(path.dirname(OUT_FILE), { recursive: true });
-    fs.writeFileSync(OUT_FILE, `${JSON.stringify({ _comment: 'Generated from _posts/blogs by build-utilities/generate-blogs.js. Edit the Markdown, not this file.', posts }, null, 2)}\n`);
-    console.log(`[blogs] ${posts.length} post${posts.length === 1 ? '' : 's'} written to src/data/blogs.json`);
+    const json = posts.map(({ md, ...p }) => p);
+    fs.writeFileSync(OUT_FILE, `${JSON.stringify({ _comment: 'Generated from _posts/blogs by build-utilities/generate-blogs.js. Edit the Markdown, not this file.', posts: json }, null, 2)}\n`);
+
+    // One .md per post, served at /blogs/<slug>.md. Copies of posts that were removed or made drafts are deleted.
+    const keep = new Set(posts.map((p) => `${p.slug}.md`));
+    for (const f of fs.readdirSync(BLOG_MD_DIR)) {
+        if (f.endsWith('.md') && !keep.has(f)) fs.unlinkSync(path.join(BLOG_MD_DIR, f));
+    }
+    for (const p of posts) fs.writeFileSync(path.join(BLOG_MD_DIR, `${p.slug}.md`), p.md);
+
+    // llms.txt lists the posts between its markers; llms-full.txt is llms.txt followed by every post in full.
+    const llmsText = fs.readFileSync(LLMS_FILE, 'utf8');
+    if (!LLMS_BLOCK.test(llmsText)) throw new Error(`public/llms.txt needs the ${LLMS_START} and ${LLMS_END} markers`);
+    const blogList = posts.map((p) => `- [${p.title}](${BLOGS_URL}/${p.slug}.md): ${p.description}`).join('\n');
+    const llms = llmsText.replace(LLMS_BLOCK, `${LLMS_START}\n## Blog\n\n${blogList}\n${LLMS_END}`);
+    fs.writeFileSync(LLMS_FILE, llms);
+    fs.writeFileSync(LLMS_FULL_FILE, `${llms.trimEnd()}\n\n${posts.map((p) => p.md.trimEnd()).join('\n\n---\n\n')}\n`);
+
+    console.log(`[blogs] ${posts.length} post${posts.length === 1 ? '' : 's'} written to src/data/blogs.json, public/blogs/*.md, public/llms.txt and public/llms-full.txt`);
 }
 
 generateBlogs().catch((err) => {

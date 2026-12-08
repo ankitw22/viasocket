@@ -10,6 +10,9 @@ import { BLOGS_URL, formatBlogDate } from '@/app/lib/blogs';
 
 // /blogs/{slug}: one post, then a few more to read.
 
+const DOCS_URL = 'https://viasocket.com/docs';
+const SETUP_PROMPT_URL = 'https://viasocket.com/';
+
 function PostJsonLd({ post }) {
     const url = `${BLOGS_URL}/${post.slug}`;
     const data = {
@@ -18,6 +21,7 @@ function PostJsonLd({ post }) {
         headline: post.title,
         description: post.description || undefined,
         datePublished: post.date,
+        dateModified: post.updated,
         author: post.author
             ? { '@type': 'Person', name: post.author, image: post.authorImage ? new URL(post.authorImage, 'https://viasocket.com').href : undefined }
             : { '@type': 'Organization', name: 'viaSocket' },
@@ -86,7 +90,11 @@ export default function BlogPostPage({ post, related }) {
                                     </span>
                                 )}
                                 {post.category && <span>{post.category}</span>}
-                                <time dateTime={post.date}>{formatBlogDate(post.date)}</time>
+                                {post.updated !== post.date ? (
+                                    <time dateTime={post.updated}>Updated {formatBlogDate(post.updated)}</time>
+                                ) : (
+                                    <time dateTime={post.date}>Published {formatBlogDate(post.date)}</time>
+                                )}
                                 <span>{post.minutes} min read</span>
                             </p>
                             <ShareButtons url={url} title={post.title} />
@@ -102,6 +110,21 @@ export default function BlogPostPage({ post, related }) {
                     {hasToc && <PostToc toc={post.toc} title={C.tocTitle} variant="inline" />}
                     {/* Rendered from the post's Markdown by build-utilities/generate-blogs.js; raw HTML in a post is escaped there. */}
                     <div className={b.prose} dangerouslySetInnerHTML={{ __html: post.html }} />
+                    <div className="mt-12 rounded-xl border border-black/10 p-6">
+                        <p className="font-semibold">Build with viaSocket</p>
+                        <ul className="mt-3 list-disc space-y-1 pl-5">
+                            <li>
+                                <a className={s.ulink} href={post.docs || DOCS_URL}>
+                                    Read the viaSocket docs
+                                </a>
+                            </li>
+                            <li>
+                                <a className={s.ulink} href={SETUP_PROMPT_URL}>
+                                    Copy the setup prompt from the homepage
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
                     <div className={b['art-end']}>
                         <ShareButtons url={url} title={post.title} label={C.shareLabel} />
                         <a className={s.ulink} href="/blogs">

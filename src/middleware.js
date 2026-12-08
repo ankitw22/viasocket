@@ -89,7 +89,18 @@ export async function middleware(request) {
         return botRedirect;
     }
 
+    // AI tools and coding agents that ask for Markdown get a post's plain-text copy (public/blogs/<slug>.md).
+    const blogSlug = barePath.match(/^\/blogs\/([a-z0-9-]+)$/)?.[1];
+    if (blogSlug && request.headers.get('accept')?.includes('text/markdown')) {
+        const markdownUrl = request.nextUrl.clone();
+        markdownUrl.pathname = `/blogs/${blogSlug}.md`;
+        const markdown = NextResponse.rewrite(markdownUrl);
+        markdown.headers.set('Vary', 'Accept');
+        return markdown;
+    }
+
     const response = NextResponse.next();
+    if (blogSlug) response.headers.set('Vary', 'Accept');
 
     // The variant and visitor id cookies are written by the browser (see
     // TrackingCookies), not here: Cloudflare strips Set-Cookie from the HTML
