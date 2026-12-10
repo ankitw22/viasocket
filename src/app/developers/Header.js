@@ -7,7 +7,7 @@ const NAV = [
     { href: '/developers/apps', label: 'Apps' },
     { href: '/developers/auth', label: 'Managed auth' },
     { href: '/pricing', label: 'Pricing' },
-    { href: '/developers/docs', label: 'Docs' },
+    { href: '/docs', label: 'Docs' },
 ];
 
 export default function Header() {

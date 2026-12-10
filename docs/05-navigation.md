@@ -26,6 +26,9 @@ This file is the single home of the route map. A clean `npm run build` lists **5
 | `/developers` | `src/app/developers/page.js` (own `Header`/`Footer`, layout `src/app/developers/layout.js`). **Does not render on production or test:** the live admin list 301s the bare path to `/`. `/developers/auth` and `/developers/docs` still return 200 | Embed / developers funnel landing, currently redirected |
 | `/developers/auth` | `src/app/developers/auth/page.js` | Embed auth feature page |
 | `/developers/docs` | `src/app/developers/docs/page.js` (+ `src/app/developers/docs/layout.js`) | Developer docs (published contract) |
+| `/docs` | `src/app/docs/page.js` (layout `src/app/docs/layout.js`, sidebar `src/app/docs/nav.js`) | Docs home for people |
+| `/docs/<path>` | `src/app/docs/[...path]/page.js` | Any docs page as HTML: written here (`_posts/docs`, bundled by `build-utilities/generate-docs.js`) or read from the docs service (`DOCS_SOURCE_ORIGIN`, `src/app/docs/source.js`) |
+| `/docs/<path>.md`, and `/docs/<path>` asked for as `text/markdown` | `next.config.js` beforeFiles rewrite and `src/middleware.js` → `src/app/api/docs-md/[...path]/route.js` | The same page as Markdown for agents, passed through unchanged (`?format=` and `?search=` kept). On production `/docs/*` is still served by the flow documentation worker until Cloudflare routes it here; then `DOCS_SOURCE_ORIGIN` must be the worker's own address |
 | `/developers/pricing` | `src/app/developers/pricing/page.js` | Embed pricing |
 | `/embed` | `src/app/embed/page.js`. **Never renders.** Production and test return 301 to `/` with an empty body (live admin list, checked 2026-10-29). Not an alias of `/developers` | (retired) |
 | `/embed/actions-for-ai` | `src/app/embed/actions-for-ai/page.js`; `src/app/lib/data.js:getEmbedPageData` | Embed use case: actions for AI |

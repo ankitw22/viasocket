@@ -27,6 +27,12 @@ const nextConfig = {
                     source: '/home-b',
                     destination: '/home-b/index.html',
                 },
+                {
+                    // /docs/<path>.md is the Markdown of /docs/<path>, for agents. The /docs pages are read from the docs
+                    // service (src/app/docs/source.js); this hands the .md address to the route that passes it through.
+                    source: '/docs/:path(.+)\\.md',
+                    destination: '/api/docs-md/:path',
+                },
             ],
             afterFiles: [
                 {
