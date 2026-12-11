@@ -1,4 +1,5 @@
 import { getAllBlogs } from './lib/blogs';
+import { DOCS_NAV, docHref } from './docs/nav';
 
 export const runtime = 'edge';
 
@@ -73,5 +74,10 @@ export default function sitemap() {
         changeFrequency: 'monthly',
         priority: 0.7,
     }));
-    return [...pages, ...posts];
+    // The /docs pages in the sidebar. App and action pages (/docs/<app>) are not listed yet: there are thousands, and
+    // they get their own sitemap once they render well for people.
+    const docs = DOCS_NAV.flatMap((g) => g.pages)
+        .filter((p) => p.path !== undefined)
+        .map((p) => ({ url: `${SITE_URL}${docHref(p.path)}`, lastModified: new Date(), changeFrequency: 'weekly', priority: p.path === '' ? 0.9 : 0.7 }));
+    return [...pages, ...posts, ...docs];
 }

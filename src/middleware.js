@@ -78,6 +78,20 @@ export async function middleware(request) {
 
     const barePath = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
 
+    // An agent asking a /docs page for Markdown gets the page's Markdown, as at /docs/<path>.md
+    // (src/app/api/docs-md). /docs/mcp is the docs MCP server and answers for itself.
+    if (
+        (barePath === '/docs' || barePath.startsWith('/docs/')) &&
+        !/^\/docs\/mcp(\/|$)/.test(barePath) &&
+        request.headers.get('accept')?.includes('text/markdown')
+    ) {
+        const url = request.nextUrl.clone();
+        url.pathname = `/api/docs-md/${barePath === '/docs' ? 'skill' : barePath.slice('/docs/'.length)}`;
+        const markdown = NextResponse.rewrite(url);
+        markdown.headers.set('Vary', 'Accept');
+        return markdown;
+    }
+
     // Version B of the homepage is a separate document so the cached "/" stays
     // version A. Crawlers are sent back to "/" and the page is not indexed.
     if (barePath === '/home-b' && isBotRequest({ userAgent: request.headers.get('user-agent') })) {
