@@ -28,7 +28,7 @@ export async function getMCPSaasPageData() {
 
         // Fetch data in parallel
         const [metaData, footerData, faqData, blogData, navbarData] = await Promise.all([
-            getMetaData('/mcp', pageUrl),
+            getMetaData('/mcp/saas', pageUrl),
             getFooterData(FOOTER_FIELDS, '', pageUrl),
             getFaqData('/mcp', pageUrl),
             getBlogData({ tag1: 'mcp', tag2: 'saas' }, pageUrl),
@@ -279,7 +279,7 @@ export async function getMCPAiAgentPageData() {
 
         // Fetch data in parallel
         const [metaData, footerData, faqData, blogData, navbarData] = await Promise.all([
-            getMetaData('/mcp', pageUrl),
+            getMetaData('/mcp/aiagent', pageUrl),
             getFooterData(FOOTER_FIELDS, '', pageUrl),
             getFaqData('/mcp', pageUrl),
             getBlogData({ tag1: 'mcp' }, pageUrl),

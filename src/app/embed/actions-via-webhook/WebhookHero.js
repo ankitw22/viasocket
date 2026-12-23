@@ -180,12 +180,12 @@ export default function WebhookHero({ appCount }) {
                         <div className="flex flex-col gap-4">
                             <LimitedTimeOffer href="https://viasocket.com/signup?utm_source=/embed/actions-for-ai" />
                             <h1 className="h1 !text-white flex flex-wrap items-center justify-start lg:justify-center gap-1 mb-4">
-                                The Fastest Way to Add Intgrations to Your Product
+                                The Fastest Way to Add Integrations to Your Product
                             </h1>
 
                             <p className="text-base sm:text-lg md:text-xl text-white mb-6 md:mb-8">
                                 Connect your product to {appCount + 300}+ apps with one simple connection. No custom
-                                integraton required{' '}
+                                integration required{' '}
                             </p>
 
                             <HeroCtaButtons signupHref="https://viasocket.com/signup?utm_source=/embed/actions-via-webhook" className="flex gap-3 sm:gap-4 md:gap-6 items-center justify-start w-full" />

@@ -118,6 +118,11 @@ export const INDEX_COPY = {
         'Integrate 2,300+ apps into your product with managed authentication, customer-specific connections, and ready-to-use actions and triggers.',
     h1: 'Integrate 2,300+ Apps into Your Products & agents',
     categoryH1: 'Integrate {category} Apps into Your Product',
+    categoryMetaTitle: '{category} Integrations for Your Product | viaSocket',
+    categoryMetaDesc:
+        'Add {category} apps to your product or AI agent, including {apps}. viaSocket handles sign-in, actions and events.',
+    categoryMetaDescNoApps:
+        'Add {category} apps to your product or AI agent. viaSocket handles sign-in, actions and events.',
     sub: 'Build and manage secure app integrations with managed authentication, customer-specific connections, and ready-to-use actions and triggers.',
     listYourApp: 'Want to list your app?',
     listYourAppLink: 'Build viaSocket integration',

@@ -80,7 +80,7 @@ export default function Unlock({ appCount = 0 }) {
 
                 <div className="flex flex-col items-center gap-4">
                     <p className="text-[13.5px] text-[var(--muted,#5A5A5A)] m-0 leading-[1.4] text-center">
-                        Trusted by {appCount + 300}+ growing teams
+                        Trusted by growing teams
                     </p>
                     <div className="flex items-center justify-center gap-4 flex-wrap">
                         {/* G2 */}

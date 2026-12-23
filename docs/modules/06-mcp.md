@@ -1,7 +1,7 @@
 ---
 covers: ["src/app/mcp/**", "src/components/mcpComps/**", "src/app/lib/mcp-data.js", "src/app/components/mcp/**", "src/utils/getMcpInfo.js"]
-verified_at: 8772409a
-verified_on: 2026-11-02
+verified_at: be9bcfe
+verified_on: 2026-12-23
 ---
 # Module: MCP
 
@@ -43,7 +43,7 @@ The `/mcp/*` pages sell viaSocket's MCP endpoint (a URL that lets an AI assistan
 - The client half `McpIndexClientComp` uses `McpIndexComp.module.scss` and `APPERPAGE` from `src/const/integrations.js`.
 
 ### 3. Pitch pages (`src/app/mcp/aiagent/page.js`, `src/app/mcp/saas/page.js`)
-- Static JSX sections with daisyUI classes. The data comes from `getMCPAiAgentPageData` / `getMCPSaasPageData`: meta and FAQs under `/mcp`, footer, navbar, blogs (`mcp`, plus `saas` on `/saas`).
+- Static JSX sections with daisyUI classes. The data comes from `getMCPAiAgentPageData` / `getMCPSaasPageData`: meta under `/mcp/aiagent` / `/mcp/saas` (text in each `page.js` when the row is missing), FAQs under `/mcp`, footer, navbar, blogs (`mcp`, plus `saas` on `/saas`).
 - CTAs go to cal.id (`/team/viasocket/embed`, `/team/viasocket/mcp`) and to `/help/viaSocket-MCP` and `/help/developer-hub`.
 
 > [!WARNING]
