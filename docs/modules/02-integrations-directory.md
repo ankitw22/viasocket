@@ -1,7 +1,7 @@
 ---
 covers: ["src/app/integrations/**", "src/app/lib/integration-data.js", "src/app/components/integrations/**", "src/components/IntegrationsComp/**", "src/utils/getInterationsInfo.js", "src/utils/getAppDetail.js", "src/utils/searchApps.js", "src/app/find-apps/**", "src/app/components/find-apps/**"]
-verified_at: 0244e05f
-verified_on: 2026-10-30
+verified_at: be9bcfe
+verified_on: 2026-12-23
 ---
 # Module: Integrations directory
 
@@ -34,6 +34,7 @@ Route parsing, the loader branches and the failure table live in [FLOWS: Integra
 ### 1. Directory (`/integrations`, `/integrations/category/{cat}`, `…/page/{n}`)
 `src/app/integrations/page.js` (base) and `src/app/integrations/[...slug]/page.js` → `src/app/components/integrations/IntegrationsMain.js:IntegrationsMain` → `src/components/IntegrationsComp/addToProduct/IntegrationsIndexPage.js`.
 - **Hero:** H1, sub-heading and "List your app" text from `INDEX_COPY` (`src/components/IntegrationsComp/addToProduct/copy.js`) (the category H1 uses `categoryH1`).
+- **Category title and description:** built in `[...slug]/page.js:generateMetadata` from `INDEX_COPY.categoryMetaTitle` / `categoryMetaDesc`, the category's name and its first three apps. `/integrations` and category `all` keep the `/integrations` meta row.
 - **`AppDirectory`:** category list (`categories`), app grid (`apps`, with the pinned app first via `CATEGORY_PINNED_APPS`), live search (`src/utils/searchApps.js:searchApps`, from the browser), Prev/Next links and a "Request an App" cell.
 - **Blog cards:** `BlogPosts` with `actionLayerBlogs` (RSS feed).
 - **FAQ:** `FaqSection` with `INDEX_COPY.faqs`. FAQ JSON-LD is emitted only on the base index.

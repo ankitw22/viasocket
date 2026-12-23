@@ -16,18 +16,18 @@ export async function generateMetadata() {
     const { metaData } = await getMCPSaasPageData();
 
     return {
-        title: metaData?.title || 'MCP for SaaS - viaSocket',
-        description: metaData?.description || 'Embed MCP server in your SaaS product - viaSocket',
+        title: metaData?.title || 'MCP Server for Your SaaS Product | viaSocket',
+        description: metaData?.description || 'Turn your product into an MCP server that users add to Claude, ChatGPT or Cursor. viaSocket hosts it and handles sign-in.',
         keywords: metaData?.keywords || 'MCP, SaaS, integrations, embed',
         openGraph: {
-            title: metaData?.title || 'MCP for SaaS - viaSocket',
-            description: metaData?.description || 'Embed MCP server in your SaaS product - viaSocket',
+            title: metaData?.title || 'MCP Server for Your SaaS Product | viaSocket',
+            description: metaData?.description || 'Turn your product into an MCP server that users add to Claude, ChatGPT or Cursor. viaSocket hosts it and handles sign-in.',
             images: ogImages('/mcp/saas', metaData?.image),
         },
         twitter: {
             card: 'summary_large_image',
-            title: metaData?.title,
-            description: metaData?.description,
+            title: metaData?.title || 'MCP Server for Your SaaS Product | viaSocket',
+            description: metaData?.description || 'Turn your product into an MCP server that users add to Claude, ChatGPT or Cursor. viaSocket hosts it and handles sign-in.',
             images: twitterImages('/mcp/saas', metaData?.image),
         },
     };

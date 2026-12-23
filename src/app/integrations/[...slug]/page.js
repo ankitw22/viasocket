@@ -2,7 +2,7 @@ import { notFound, redirect } from 'next/navigation';
 import { getIntegrationsPageData } from '../../lib/integration-data';
 import IntegrationsMain from '@/app/components/integrations/IntegrationsMain';
 import { getHasToken } from '../../lib/getAuth';
-import { COPY as ADD_TO_PRODUCT_COPY, fill } from '@/components/IntegrationsComp/addToProduct/copy';
+import { COPY as ADD_TO_PRODUCT_COPY, INDEX_COPY, fill } from '@/components/IntegrationsComp/addToProduct/copy';
 import { ogImages, twitterImages } from '@/app/lib/share-image';
 
 export const runtime = 'edge';
@@ -40,7 +40,27 @@ export async function generateMetadata({ params, searchParams }) {
         }
 
         const { metadata, appOneDetails, appTwoDetails } = data;
-        
+
+        // Category pages (/integrations/category/{name}): the shared /integrations meta row would give
+        // them all one title, so theirs is built from the category's name and its first apps.
+        const { category } = data.integrationsInfo || {};
+        const categoryName = data.categoryData?.name?.trim();
+        if (category && category !== 'all' && categoryName) {
+            const apps = (data.apps || []).slice(0, 3).map((app) => app?.name?.trim()).filter(Boolean);
+            const title = INDEX_COPY.categoryMetaTitle.replace('{category}', categoryName);
+            const description = (apps.length ? INDEX_COPY.categoryMetaDesc : INDEX_COPY.categoryMetaDescNoApps)
+                .replace('{category}', categoryName)
+                .replace('{apps}', apps.join(', ').replace(/, ([^,]*)$/, ' and $1'));
+            const url = `https://viasocket.com/integrations/category/${category}`;
+            return {
+                title,
+                description,
+                alternates: { canonical: url },
+                openGraph: { title, description, url, siteName: 'viaSocket', type: 'website', images: ogImages(`/integrations/${slug.join('/')}`, metadata?.image) },
+                twitter: { card: 'summary_large_image', title, description, images: twitterImages(`/integrations/${slug.join('/')}`, metadata?.image) },
+            };
+        }
+
         let title = metadata?.title || 'Integrations - viaSocket';
         let description = metadata?.description || 'Connect your favorite apps with viaSocket integrations';
 

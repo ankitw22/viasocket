@@ -16,18 +16,18 @@ export async function generateMetadata() {
     const { metaData } = await getMCPAiAgentPageData();
 
     return {
-        title: metaData?.title || 'MCP for AI Agents - viaSocket',
-        description: metaData?.description || 'Connect your AI agents to 1000+ apps with MCP - viaSocket',
+        title: metaData?.title || 'Give Your AI Agent Actions in 3,000+ Apps | viaSocket',
+        description: metaData?.description || 'Your AI agent works in the apps your users connect. viaSocket handles sign-in, permissions and each action.',
         keywords: metaData?.keywords || 'MCP, AI agents, integrations',
         openGraph: {
-            title: metaData?.title || 'MCP for AI Agents - viaSocket',
-            description: metaData?.description || 'Connect your AI agents to 1000+ apps with MCP - viaSocket',
+            title: metaData?.title || 'Give Your AI Agent Actions in 3,000+ Apps | viaSocket',
+            description: metaData?.description || 'Your AI agent works in the apps your users connect. viaSocket handles sign-in, permissions and each action.',
             images: ogImages('/mcp/aiagent', metaData?.image),
         },
         twitter: {
             card: 'summary_large_image',
-            title: metaData?.title,
-            description: metaData?.description,
+            title: metaData?.title || 'Give Your AI Agent Actions in 3,000+ Apps | viaSocket',
+            description: metaData?.description || 'Your AI agent works in the apps your users connect. viaSocket handles sign-in, permissions and each action.',
             images: twitterImages('/mcp/aiagent', metaData?.image),
         },
     };
@@ -60,7 +60,7 @@ export default async function MCPAiAgentPage() {
                     <div className=" py-8">
                         <h2 className="text-3xl font-bold mb-6">Why choose Embed over MCP?</h2>
                         <ul className="space-y-4 text-xl list-disc  pl-6">
-                            <li>Run your own MCP server for over 1,000 tools</li>
+                            <li>Run your own MCP server for 3,000+ apps</li>
                             <li>Manage Servers for your users in your Agents</li>
                             <li>Secure Connection with Built-In Auth</li>
                             <li>No more context switching</li>
@@ -76,8 +76,8 @@ export default async function MCPAiAgentPage() {
                                 component that acts as an MCP client
                             </li>
                             <li>
-                                <strong>Embed MCP:</strong> In just a few lines of script, you can bring 1,000+ MCP
-                                servers into your AI Agent platform
+                                <strong>Embed MCP:</strong> In just a few lines of script, you can bring 3,000+ apps over
+                                MCP into your AI Agent platform
                             </li>
                             <li>
                                 <strong>Your AI Starts Acting in the Real World:</strong> Read emails, schedule
