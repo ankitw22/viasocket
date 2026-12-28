@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import fallbackRedirects from './data/redirects.json';
 import { ADMIN_URL } from './const/admin';
+import { RENAMED_APPS } from './const/renamedApps';
 import { isBotRequest } from './utils/isBot';
 
 const RDT_CID_COOKIE = 'rdt_cid';
@@ -70,11 +71,33 @@ function managedRedirect(request, list) {
     return response;
 }
 
+// /integrations/{app} and /integrations/{app}/{app} under an app's old name go to its new one, in one
+// step for a pair. Not in the admin's list, whose rules can't match the second app of a pair.
+function renamedAppRedirect(request) {
+    const parts = request.nextUrl.pathname.split('/'); // ['', 'integrations', app, app, ...]
+    if (parts[1] !== 'integrations' || parts[2] === 'category' || parts[2] === 'page') return null;
+    let renamed = false;
+    for (const i of [2, 3]) {
+        if (!Object.hasOwn(RENAMED_APPS, parts[i])) continue;
+        parts[i] = RENAMED_APPS[parts[i]];
+        renamed = true;
+    }
+    if (!renamed) return null;
+    const url = request.nextUrl.clone();
+    url.pathname = parts.join('/');
+    const response = NextResponse.redirect(url, 308);
+    response.headers.set('Cache-Control', 'public, max-age=300'); // as in managedRedirect
+    return response;
+}
+
 export async function middleware(request) {
     const { pathname, searchParams } = request.nextUrl;
 
     const redirect = managedRedirect(request, await managedRedirects());
     if (redirect) return redirect;
+
+    const renamedApp = renamedAppRedirect(request);
+    if (renamedApp) return renamedApp;
 
     const barePath = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
 

@@ -1,7 +1,7 @@
 ---
 covers: ["src/app/**/page.js", "src/app/**/route.js", "next.config.js", "src/middleware.js", "public/_redirects", "src/app/sitemap.js", "public/home-b/**", "public/home-ab.js"]
-verified_at: d8f8d571
-verified_on: 2026-10-31
+verified_at: be9bcfeb
+verified_on: 2026-12-28
 ---
 # 05 Navigation Structure
 
@@ -86,6 +86,7 @@ Order of evaluation: `public/_redirects`, then `src/middleware.js`, then the `be
 | `/mcp` | https://mushrooms.viasocket.com/ | 308 | `next.config.js` ([ADR-011](DECISIONS.md#adr-011-embed--developers-and-mcp--mushroomsviasocketcom)) |
 | `/embed` | `/` (live admin list, production and test, 2026-10-29). Fallback file still says `/developers` | 301 live; 308 in `src/data/redirects.json` | `src/middleware.js` |
 | `/home` | `/` | 307 | `src/middleware.js:middleware` |
+| `/integrations/<old name>` and app pairs with an old name in either position, for the apps in `src/const/renamedApps.js` | The same path with the new name | 308 | `src/middleware.js:renamedAppRedirect` (after the admin list, whose rules can't match the second app of a pair) | <!-- verify:ignore -->
 | `/` | `/new-home/index.html` | rewrite (`beforeFiles`) | `next.config.js` |
 | `/home-b` | `/home-b/index.html` | rewrite (`beforeFiles`) | `next.config.js` |
 | `/feedback-satisfied`, `/feedback-unsatisfied` | `/feedback?variant=satisfied` / `unsatisfied` | rewrite (`afterFiles`) | `next.config.js` |
