@@ -1,0 +1,464 @@
+diff --git a/docs/modules/05-features-and-use-cases.md b/docs/modules/05-features-and-use-cases.md
+index 73053f9..dd360ba 100644
+--- a/docs/modules/05-features-and-use-cases.md
++++ b/docs/modules/05-features-and-use-cases.md
+@@ -46,7 +46,7 @@ The pages that explain the integration-layer product in the homepage design: `/f
+ - The copy is a draft awaiting approval (`featurePages.js` header).
+ 
+ ### 1b. AI agents (`src/app/ai-agents/page.js` → `src/components/IntegrationsComp/addToProduct/AiAgentsPage.js:AiAgentsPage`)
+-- Landing page: hero with a drawn product screen that changes with four tabs (`AiAgentsParts.js:AgentTabs`), the four kinds of agent with a picture each, what you can add, prompts to copy (`AiAgentsParts.js:AgentPrompts`), accounts, closing call to action.
++- Landing page: hero with the flow of an agent (what starts it, its model, instructions, tools and memory, what it does), one per tab (`AiAgentsParts.js:AgentTabs`; model icons from `public/new-home/assets/models/`), the four kinds of agent with a picture each, what you can add, prompts to copy (`AiAgentsParts.js:AgentPrompts`), accounts, closing call to action.
+ - Its copy is in the two component files, not in `copy.js`; its styles are in `aiAgents.module.scss`, over the shared `addToProduct.module.scss` tokens and classes. The people, companies and records in the pictures are made up.
+ 
+ ### 2. Use cases (`src/app/use-cases/page.js` → `src/components/IntegrationsComp/addToProduct/UseCasesPage.js:UseCasesPage`)
+diff --git a/src/components/IntegrationsComp/addToProduct/AiAgentsPage.js b/src/components/IntegrationsComp/addToProduct/AiAgentsPage.js
+index 7fca663..ccc97a6 100644
+--- a/src/components/IntegrationsComp/addToProduct/AiAgentsPage.js
++++ b/src/components/IntegrationsComp/addToProduct/AiAgentsPage.js
+@@ -9,16 +9,16 @@ import { CopyPromptButton, CopyPromptProvider } from './CopyPrompt';
+ import { SiteFooter, SiteHeader } from './SiteChrome';
+ import { AgentPrompts, AgentTabs } from './AiAgentsParts';
+ 
+-// /ai-agents: the AI agents a product can have with viaSocket. A short landing page led by drawn product
+-// screens. This page's copy is here; its tabs and prompt cards are in AiAgentsParts.js.
++// /ai-agents: the AI agents a product can have with viaSocket. A short landing page led by a flow in
++// the hero and drawn product screens. This page's copy is here; its tabs and prompt cards are in AiAgentsParts.js.
+ 
+ export const AI_AGENTS_COPY = {
+     metaTitle: 'AI Agents for SaaS Products: Build and Embed | viaSocket',
+     metaDesc:
+         "Add an in-app assistant, a background agent, tools for your own agent, or agents your customers build. Each acts in your customers' connected apps.",
+     eyebrow: 'AI agents for SaaS products',
+-    h1: 'Put an AI agent in your product',
+-    sub: 'It can answer customers, work on its own, or be one your customers build themselves.',
++    h1: 'Build the AI agent your product needs',
++    sub: 'Choose the model, write its instructions and give it tools. We run it in your product.',
+     addTitle: 'What you can add',
+     // [title, line, icon, href]
+     adds: [
+diff --git a/src/components/IntegrationsComp/addToProduct/AiAgentsParts.js b/src/components/IntegrationsComp/addToProduct/AiAgentsParts.js
+index 6a8869a..0da65a5 100644
+--- a/src/components/IntegrationsComp/addToProduct/AiAgentsParts.js
++++ b/src/components/IntegrationsComp/addToProduct/AiAgentsParts.js
+@@ -7,141 +7,137 @@ import { APP_ICONS, promptWithUseCase } from './copy';
+ import { CopyIcon, FeatureIcon } from './icons';
+ import { useCopyPrompt } from './CopyPrompt';
+ 
+-// The two parts of /ai-agents that respond to clicks: the hero's product screen, which changes with four
+-// tabs, and the cards that copy a ready prompt.
++// The two parts of /ai-agents that respond to clicks: the hero's flow of how an agent works, which
++// changes with four tabs, and the cards that copy a ready prompt.
+ 
+ const Icon = ({ src, size = 24 }) => <img className={s.appicon} src={src} alt="" width={size} height={size} style={{ width: size, height: size }} />;
+ 
+-const DEALS = [
+-    ['Acme', 'Negotiation', '$24,000'],
+-    ['Northwind', 'Proposal', '$9,800'],
+-    ['Globex', 'Won', '$41,500'],
+-    ['Initech', 'Proposal', '$12,300'],
+-    ['Umbra', 'Discovery', '$6,200'],
++// [key, name]. The icons are the home page's.
++const MODELS = [
++    ['claude', 'Claude'],
++    ['openai', 'OpenAI'],
++    ['gemini', 'Gemini'],
++    ['mistral', 'Mistral'],
++    ['deepseek', 'DeepSeek'],
+ ];
+ 
+-/** The product's own list, with `side` (the agent) next to it. */
+-function Deals({ side, notes = {} }) {
++// One flow per tab. start, answer, ask and result are [title, line]. `ownModel` replaces the choice of model.
++const FLOWS = [
++    {
++        tab: 'Assistant',
++        start: ['A customer asks', '“Where is order 981?”'],
++        name: 'Support agent',
++        instructions: 'Answer order questions. If one is late, offer a refund.',
++        tools: 'Look up an order, give a refund',
++        memory: 'Remembers each customer',
++        answer: ['Answers', '“It should reach you on Thursday.”'],
++        ask: ['Asks your team', 'Refund the $12 delivery fee?'],
++        result: ['Refund sent', 'After your team approves'],
++    },
++    {
++        tab: 'Background',
++        start: ['Every Monday at 9:00', 'Or when something happens in an app'],
++        name: 'Quiet deals agent',
++        instructions: 'Find deals with no change in 14 days. Write a follow-up.',
++        tools: 'Read deals, save a draft, send an email',
++        memory: 'Knows what it already sent',
++        answer: ['Saves a draft', 'One for each quiet deal'],
++        ask: ['Asks the deal owner', 'Send this follow-up to Acme?'],
++        result: ['Email sent', 'After the owner approves'],
++    },
++    {
++        tab: 'Your own agent',
++        start: ['A customer asks', '“Tell the launch channel we’re live”'],
++        name: 'Your own agent',
++        ownModel: 'The one you use today',
++        instructions: 'Stay in your own code and framework.',
++        tools: 'Your customers’ apps, through viaSocket',
++        memory: 'Stays in your agent',
++        answer: ['Answers', 'In your own chat'],
++        ask: ['Asks the customer', 'Connect your Slack account'],
++        result: ['Message sent', 'From the customer’s own account'],
++    },
++    {
++        tab: 'Customer-built',
++        start: ['A customer creates an agent', 'On a screen inside your product'],
++        name: 'Meeting notes agent',
++        instructions: 'Turn each call into notes and share them with the team.',
++        tools: 'Picked from the apps you offer',
++        memory: 'Kept apart for each customer',
++        answer: ['Writes the notes', 'In the customer’s Notion'],
++        ask: ['Asks the customer', 'Post the notes in #sales?'],
++        result: ['Message sent', 'After they approve'],
++    },
++];
++
++const Node = ({ text: [title, line], className = '' }) => (
++    <div className={`${a.node} ${className}`}>
++        <b>{title}</b>
++        <span>{line}</span>
++    </div>
++);
++
++/** What starts the agent, the agent, and what it does. The model buttons change the model in every tab. */
++function Flow({ flow, model, setModel }) {
+     return (
+-        <div className={a.split}>
+-            <div className={a.main}>
+-                <p className={a.title}>Deals</p>
+-                <ul className={a.rows}>
+-                    {DEALS.map(([name, stage, value]) => (
+-                        <li key={name} className={notes[name] ? a.hit : undefined}>
+-                            <b>{name}</b>
+-                            <span>{notes[name] || stage}</span>
+-                            <span>{value}</span>
+-                        </li>
+-                    ))}
+-                </ul>
++        <div className={a.flow}>
++            <Node text={flow.start} />
++            <i className={a.line} aria-hidden="true" />
++            <div className={a.agent}>
++                <p>{flow.name}</p>
++                <dl>
++                    <div>
++                        <dt>Model</dt>
++                        <dd>
++                            {flow.ownModel || (
++                                <span className={a.models} role="group" aria-label="Model">
++                                    {MODELS.map(([key, name]) => (
++                                        <button key={key} type="button" aria-label={name} title={name} aria-pressed={key === model} onClick={() => setModel(key)}>
++                                            <img src={`/new-home/assets/models/${key}.svg`} alt="" width="26" height="26" />
++                                            {key === model && name}
++                                        </button>
++                                    ))}
++                                </span>
++                            )}
++                        </dd>
++                    </div>
++                    <div>
++                        <dt>Instructions</dt>
++                        <dd>{flow.instructions}</dd>
++                    </div>
++                    <div>
++                        <dt>Tools</dt>
++                        <dd>{flow.tools}</dd>
++                    </div>
++                    <div>
++                        <dt>Memory</dt>
++                        <dd>{flow.memory}</dd>
++                    </div>
++                </dl>
++            </div>
++            <span className={a.fork} aria-hidden="true">
++                <i />
++                <i />
++            </span>
++            <div className={a.outs}>
++                <Node text={flow.answer} />
++                <div className={a.asks}>
++                    <Node text={flow.ask} className={a.person} />
++                    <i className={`${a.line} ${a.last}`} aria-hidden="true" />
++                    <Node text={flow.result} />
++                </div>
+             </div>
+-            <div className={a.side}>{side}</div>
+         </div>
+     );
+ }
+ 
+-// [tab, the product's menu item that is open, screen]
+-const TABS = [
+-    [
+-        'Assistant',
+-        'Deals',
+-        <Deals
+-            key="assistant"
+-            notes={{ Globex: 'Won just now' }}
+-            side={
+-                <>
+-                    <p className={a.title}>Assistant</p>
+-                    <p className={a.me}>Mark Globex as won and thank them</p>
+-                    <p className={a.step}>
+-                        <FeatureIcon name="approve" /> Deal updated
+-                    </p>
+-                    <p className={a.step}>
+-                        <Icon src={APP_ICONS.gmail} size={18} /> Email sent from your Gmail
+-                    </p>
+-                    <p className={a.msg}>Done. Globex is won, and I sent the thank-you.</p>
+-                </>
+-            }
+-        />,
+-    ],
+-    [
+-        'Background',
+-        'Deals',
+-        <Deals
+-            key="background"
+-            notes={{ Northwind: 'Draft ready', Initech: 'Draft ready' }}
+-            side={
+-                <>
+-                    <p className={a.title}>
+-                        Quiet deals <span>Mon 9:00</span>
+-                    </p>
+-                    <ul className={a.log}>
+-                        <li>
+-                            <Icon src={APP_ICONS.hubspot} size={18} /> 2 deals with no change in 14 days
+-                        </li>
+-                        <li>
+-                            <FeatureIcon name="agent" /> Wrote a follow-up for each
+-                        </li>
+-                        <li>
+-                            <Icon src={APP_ICONS.gmail} size={18} /> Saved 2 drafts for the owners
+-                        </li>
+-                    </ul>
+-                </>
+-            }
+-        />,
+-    ],
+-    [
+-        'Your own agent',
+-        'Chat',
+-        <div key="own" className={a.solo}>
+-            <p className={a.me}>Summarise the Acme deal and share it with the team</p>
+-            <ul className={a.log}>
+-                <li>
+-                    <Icon src={APP_ICONS.hubspot} size={18} /> Get deal
+-                </li>
+-                <li>
+-                    <Icon src={APP_ICONS.notion} size={18} /> Create page
+-                </li>
+-                <li>
+-                    <Icon src={APP_ICONS.slack} size={18} /> Send message
+-                </li>
+-            </ul>
+-            <p className={a.msg}>Acme is at $24,000, in negotiation. I wrote it up in Notion and posted the link in #sales.</p>
+-        </div>,
+-    ],
+-    [
+-        'Customer-built',
+-        'Agents',
+-        <div key="built" className={a.solo}>
+-            <p className={a.title}>Agents your team made</p>
+-            <ul className={a.agents}>
+-                {[
+-                    ['Meeting notes', ['notion', 'slack']],
+-                    ['Lead research', ['hubspot', 'sheets']],
+-                    ['Ticket replies', ['freshdesk', 'gmail']],
+-                ].map(([name, apps]) => (
+-                    <li key={name}>
+-                        <b>{name}</b>
+-                        <span>
+-                            {apps.map((k) => (
+-                                <Icon key={k} src={APP_ICONS[k]} />
+-                            ))}
+-                        </span>
+-                    </li>
+-                ))}
+-                <li className={a.new}>New agent</li>
+-            </ul>
+-        </div>,
+-    ],
+-];
+-const MENU = ['Deals', 'Contacts', 'Chat', 'Agents'];
+-
+ export function AgentTabs() {
+     const [active, setActive] = useState(0);
++    const [model, setModel] = useState(MODELS[0][0]);
+     const tabs = useRef([]);
+ 
+     const onKeyDown = (e) => {
+-        const last = TABS.length - 1;
++        const last = FLOWS.length - 1;
+         const next = { ArrowRight: active === last ? 0 : active + 1, ArrowLeft: active === 0 ? last : active - 1, Home: 0, End: last }[e.key];
+         if (next === undefined) return;
+         e.preventDefault();
+@@ -152,7 +148,7 @@ export function AgentTabs() {
+     return (
+         <div className={a.demo}>
+             <div className={a.tabs} role="tablist" aria-label="Kinds of agent" onKeyDown={onKeyDown}>
+-                {TABS.map(([label], i) => (
++                {FLOWS.map(({ tab: label }, i) => (
+                     <button
+                         key={label}
+                         ref={(el) => {
+@@ -170,19 +166,11 @@ export function AgentTabs() {
+                     </button>
+                 ))}
+             </div>
+-            {/* Every screen is in one grid cell, so the frame keeps its height when the tab changes */}
++            {/* Every flow is in one grid cell, so the frame keeps its height when the tab changes */}
+             <div className={a.screens}>
+-                {TABS.map(([label, open, screen], i) => (
+-                    <div key={label} id={`agent-panel-${i}`} role="tabpanel" aria-labelledby={`agent-tab-${i}`} className={`${a.screen} ${i === active ? a.show : ''}`}>
+-                        <div className={a.menu} aria-hidden="true">
+-                            <p>Your product</p>
+-                            {MENU.map((m) => (
+-                                <span key={m} className={m === open ? a.open : undefined}>
+-                                    {m}
+-                                </span>
+-                            ))}
+-                        </div>
+-                        {screen}
++                {FLOWS.map((flow, i) => (
++                    <div key={flow.tab} id={`agent-panel-${i}`} role="tabpanel" aria-labelledby={`agent-tab-${i}`} className={`${a.screen} ${i === active ? a.show : ''}`}>
++                        <Flow flow={flow} model={model} setModel={setModel} />
+                     </div>
+                 ))}
+             </div>
+diff --git a/src/components/IntegrationsComp/addToProduct/aiAgents.module.scss b/src/components/IntegrationsComp/addToProduct/aiAgents.module.scss
+index 6ae1947..2112e84 100644
+--- a/src/components/IntegrationsComp/addToProduct/aiAgents.module.scss
++++ b/src/components/IntegrationsComp/addToProduct/aiAgents.module.scss
+@@ -3,14 +3,14 @@
+ 
+ .eyebrow { margin-bottom: 18px; }
+ 
+-/* Shared by the hero's screens and the four pictures */
++/* Shared by the four pictures */
+ .me, .msg { max-width: 88%; padding: 10px 14px; font-size: 15px; line-height: 1.5; }
+ .me { align-self: flex-end; background: var(--btn-bg); color: var(--btn-ink); }
+ .msg { align-self: flex-start; background: var(--s2); }
+ .step { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink-2); }
+-.demo svg, .stage svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; }
++.stage svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; }
+ 
+-/* Hero: four tabs over one product screen */
++/* Hero: four tabs, each with the flow of one agent */
+ .demo { margin-top: clamp(40px, 5vw, 64px); }
+ .tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line-2); border-bottom: 0; background: var(--bg); }
+ .tabs button { position: relative; padding: 16px 12px; border: 0; background: transparent; color: var(--ink-3); font-size: 15px; font-weight: 500; cursor: pointer; transition: color .15s, background-color .15s; }
+@@ -19,34 +19,43 @@
+ .tabs button[aria-selected='true'] { color: var(--ink); background: var(--s1); box-shadow: inset 0 2px 0 var(--ink); }
+ .tabs button:focus-visible { outline-offset: -2px; }
+ .screens { display: grid; border: 1px solid var(--line-2); background: var(--s1); box-shadow: var(--sh-win); }
+-.screen { grid-area: 1 / 1; min-width: 0; display: grid; grid-template-columns: 184px minmax(0, 1fr); visibility: hidden; opacity: 0; }
++.screen { grid-area: 1 / 1; min-width: 0; display: grid; visibility: hidden; opacity: 0; }
+ .show { visibility: visible; opacity: 1; transition: opacity .25s ease; }
+-.menu { display: flex; flex-direction: column; gap: 2px; padding: 20px 12px; border-right: 1px solid var(--line); background: var(--win-2); font-size: 14px; color: var(--ink-3); }
+-.menu p { padding: 0 10px 14px; font-weight: 600; color: var(--ink); }
+-.menu span { padding: 8px 10px; }
+-.menu .open { background: var(--s3); color: var(--ink); }
+-.title { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 15px; font-weight: 600; }
+-.title span { font-family: var(--mono); font-size: 12px; font-weight: 400; color: var(--ink-3); }
+-.split { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); min-height: 360px; }
+-.main { padding: 24px; min-width: 0; }
+-.side { display: flex; flex-direction: column; gap: 14px; padding: 24px; border-left: 1px solid var(--line); min-width: 0; }
+-.rows, .log, .agents, .run, .tools, .adds, .prompts { list-style: none; margin: 0; padding: 0; }
+-.rows { margin-top: 12px; font-size: 14px; }
+-.rows li { display: grid; grid-template-columns: 1.1fr 1.1fr 64px; gap: 12px; padding: 14px 10px; border-top: 1px solid var(--line); color: var(--ink-3); }
+-.rows b { font-weight: 500; color: var(--ink); }
+-.rows span:last-child { text-align: right; }
+-.rows .hit { background: var(--s2); color: var(--ink); }
+-.log li { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 14px; }
+-.log li:last-child { border-bottom: 1px solid var(--line); }
+-.solo { display: flex; flex-direction: column; gap: 18px; width: 100%; max-width: 600px; margin: 0 auto; padding: 32px 24px; }
+-.solo .log { width: 100%; }
+-.agents { border: 1px solid var(--line-2); }
+-.agents li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; padding: 12px 18px; font-size: 15px; }
+-.agents li + li { border-top: 1px solid var(--line); }
+-.agents b { font-weight: 500; }
+-.agents span { display: flex; gap: 8px; }
+-.agents .new { color: var(--ink-3); }
+-.agents .new::after { content: "+"; font-size: 20px; }
++
++/* What starts the agent, the agent, what it does. The lines are drawn with borders; a marker runs along them in turn */
++.flow { display: grid; grid-template-columns: minmax(0, .86fr) 52px minmax(0, 1.72fr) 60px minmax(0, 1.78fr); align-items: center; padding: 56px 32px; background: radial-gradient(var(--grid-dot) 1px, transparent 1.3px) 0 0 / 22px 22px; }
++.node { padding: 18px 20px; border: 1px solid var(--line-2); background: var(--s1); }
++.node b { display: block; font-size: 16px; font-weight: 600; }
++.node span { display: block; margin-top: 4px; font-size: 15px; line-height: 1.45; color: var(--ink-2); }
++.person { border-style: dashed; border-color: var(--ink-3); }
++.agent { border: 1px solid var(--ink); background: var(--s1); box-shadow: var(--sh-win); }
++.agent > p { padding: 16px 22px; border-bottom: 1px solid var(--line-2); font-size: 18px; font-weight: 600; }
++.agent dl { margin: 0; }
++.agent dl > div { display: grid; grid-template-columns: 82px minmax(0, 1fr); gap: 12px; align-items: center; padding: 13px 22px; }
++.agent dl > div + div { border-top: 1px solid var(--line); }
++.agent dt { font-size: 14px; color: var(--ink-3); }
++.agent dd { margin: 0; font-size: 15px; line-height: 1.4; }
++.models { display: flex; flex-wrap: wrap; gap: 5px; }
++.models button { display: flex; align-items: center; gap: 8px; padding: 5px; border: 1px solid var(--line-2); background: transparent; color: var(--ink); font: inherit; font-weight: 500; line-height: 1; cursor: pointer; transition: border-color .15s; }
++.models button:hover { border-color: var(--ink-3); }
++.models [aria-pressed='true'] { padding-right: 11px; border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
++.models img { width: 26px; height: 26px; padding: 4px; background: #fff; }
++.line { position: relative; display: block; height: 1px; background: var(--ink-3); }
++.line::before, .fork i::before { content: ""; position: absolute; left: 0; top: -3px; width: 12px; height: 7px; background: var(--ink); opacity: 0; }
++.line::after, .fork i::after { content: ""; position: absolute; right: 0; top: -4px; width: 8px; height: 8px; border: solid var(--ink-3); border-width: 1px 1px 0 0; transform: rotate(45deg); }
++.fork { position: relative; align-self: stretch; }
++.fork::before { content: ""; position: absolute; left: 0; top: 50%; width: 28px; height: 1px; background: var(--ink-3); }
++.fork::after { content: ""; position: absolute; left: 28px; top: 25%; bottom: 25%; width: 1px; background: var(--ink-3); }
++.fork i { position: absolute; left: 28px; right: 0; top: 25%; height: 1px; background: var(--ink-3); }
++.fork i + i { top: 75%; }
++.outs { display: grid; grid-template-rows: 1fr 1fr; align-self: stretch; align-items: center; }
++.outs > .node { width: calc(50% - 18px); }
++.asks { display: grid; grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1fr); align-items: center; }
++.show .line::before { animation: along 4.8s linear infinite; }
++.show .fork i::before { animation: along 4.8s 1.5s linear infinite; }
++.show .last::before { animation-delay: 3s; }
++@keyframes along { 0% { left: 0; opacity: 1; } 16% { left: calc(100% - 12px); opacity: 1; } 17%, 100% { left: calc(100% - 12px); opacity: 0; } }
++@keyframes down { 0% { top: 0; opacity: 1; } 16% { top: calc(100% - 12px); opacity: 1; } 17%, 100% { top: calc(100% - 12px); opacity: 0; } }
+ 
+ /* Four kinds of agent: the picture large, the text beside it */
+ .kinds { display: grid; gap: clamp(72px, 9vw, 128px); }
+@@ -96,18 +105,22 @@
+   .kind:nth-child(even) .text { order: 0; }
+   .stage { min-height: 0; }
+   .adds, .prompts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+-  .screen { grid-template-columns: minmax(0, 1fr); align-content: start; }
+-  .menu { display: none; }
++  // The flow runs down the page
++  .flow { grid-template-columns: minmax(0, 1fr); align-content: start; padding: 24px 16px; }
++  .line, .fork { justify-self: center; width: 1px; height: 32px; background: var(--ink-3); }
++  .fork::before, .fork::after, .fork i + i { display: none; }
++  .fork i { inset: 0; height: auto; }
++  .line::before, .fork i::before { left: -3px; top: 0; width: 7px; height: 12px; }
++  .line::after, .fork i::after { right: -4px; top: auto; bottom: 0; transform: rotate(135deg); }
++  .outs { display: block; }
++  .outs > .node { width: auto; margin-bottom: 12px; }
++  .asks { grid-template-columns: minmax(0, 1fr); }
++  .show .line::before, .show .fork i::before { animation-name: down; }
+   .end { grid-template-columns: minmax(0, 1fr); }
+   .end-cta { justify-content: flex-start; }
+ }
+ @media (max-width: 760px) {
+   .accounts { grid-template-columns: minmax(0, 1fr); }
+-  .split { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+-  .side { border-left: 0; padding: 20px 16px; }
+-  // The agent is the point: on a phone its screen shows without the list behind it
+-  .main { display: none; }
+-  .solo { padding: 20px 16px; }
+ }
+ @media (max-width: 600px) {
+   .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@@ -119,4 +132,7 @@
+   .adds svg { margin-bottom: 8px; }
+   .end-cta > * { width: 100%; }
+ }
+-@media (prefers-reduced-motion: reduce) { .show { transition: none; } }
++@media (prefers-reduced-motion: reduce) {
++  .show { transition: none; }
++  .show .line::before, .show .fork i::before { animation: none; }
++}
