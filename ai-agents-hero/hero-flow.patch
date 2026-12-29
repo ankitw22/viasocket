@@ -331,7 +331,7 @@ index 6a8869a..0da65a5 100644
                  ))}
              </div>
 diff --git a/src/components/IntegrationsComp/addToProduct/aiAgents.module.scss b/src/components/IntegrationsComp/addToProduct/aiAgents.module.scss
-index 6ae1947..2112e84 100644
+index 6ae1947..5ad6e88 100644
 --- a/src/components/IntegrationsComp/addToProduct/aiAgents.module.scss
 +++ b/src/components/IntegrationsComp/addToProduct/aiAgents.module.scss
 @@ -3,14 +3,14 @@
@@ -352,7 +352,7 @@ index 6ae1947..2112e84 100644
  .demo { margin-top: clamp(40px, 5vw, 64px); }
  .tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line-2); border-bottom: 0; background: var(--bg); }
  .tabs button { position: relative; padding: 16px 12px; border: 0; background: transparent; color: var(--ink-3); font-size: 15px; font-weight: 500; cursor: pointer; transition: color .15s, background-color .15s; }
-@@ -19,34 +19,43 @@
+@@ -19,34 +19,45 @@
  .tabs button[aria-selected='true'] { color: var(--ink); background: var(--s1); box-shadow: inset 0 2px 0 var(--ink); }
  .tabs button:focus-visible { outline-offset: -2px; }
  .screens { display: grid; border: 1px solid var(--line-2); background: var(--s1); box-shadow: var(--sh-win); }
@@ -420,10 +420,12 @@ index 6ae1947..2112e84 100644
 +.show .last::before { animation-delay: 3s; }
 +@keyframes along { 0% { left: 0; opacity: 1; } 16% { left: calc(100% - 12px); opacity: 1; } 17%, 100% { left: calc(100% - 12px); opacity: 0; } }
 +@keyframes down { 0% { top: 0; opacity: 1; } 16% { top: calc(100% - 12px); opacity: 1; } 17%, 100% { top: calc(100% - 12px); opacity: 0; } }
++
++.run, .tools, .adds, .prompts { list-style: none; margin: 0; padding: 0; }
  
  /* Four kinds of agent: the picture large, the text beside it */
  .kinds { display: grid; gap: clamp(72px, 9vw, 128px); }
-@@ -96,18 +105,22 @@
+@@ -96,18 +107,22 @@
    .kind:nth-child(even) .text { order: 0; }
    .stage { min-height: 0; }
    .adds, .prompts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -453,7 +455,7 @@ index 6ae1947..2112e84 100644
  }
  @media (max-width: 600px) {
    .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-@@ -119,4 +132,7 @@
+@@ -119,4 +134,7 @@
    .adds svg { margin-bottom: 8px; }
    .end-cta > * { width: 100%; }
  }
